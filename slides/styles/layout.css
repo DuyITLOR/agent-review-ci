@@ -1,0 +1,50 @@
+:root {
+  /* Frankfurt palette (Beamer-style). Change these three to recolour the deck. */
+  --frankfurt-primary: #3333b3;
+  --frankfurt-toned: #262686;
+  --frankfurt-muted: #191959;
+  --slidev-theme-primary: var(--frankfurt-primary);
+  --ok: #1a7f37;
+  --bad: #c62828;
+}
+
+html {
+  font-size: 10pt;
+}
+
+/* Small helpers used in slides.md */
+.big-num {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--frankfurt-primary);
+}
+.hl {
+  color: var(--frankfurt-primary);
+  font-weight: 700;
+}
+.term {
+  background: #1e1e2e;
+  color: #e6e6f0;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre;
+}
+.term .dim { color: #8b8ba7; }
+.term .ok { color: #7ee2a8; }
+.term .bad { color: #ff8a8a; }
+.step {
+  border: 2px solid var(--frankfurt-toned);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+}
+.step b { color: var(--frankfurt-primary); }
+.slidev-layout table { font-size: 17px; }
+.slidev-layout th { color: var(--frankfurt-toned); }
+.slidev-layout th,
+.slidev-layout td { padding-top: 5px; padding-bottom: 5px; }
+.slidev-layout .slidev-code { font-size: 16px !important; line-height: 1.6 !important; padding: 14px 20px !important; }

@@ -1,0 +1,444 @@
+---
+theme: default
+colorSchema: light
+title: Agent code review in CI
+titleTemplate: "%s - Seminar F3"
+author: 23127178 · 23127334 · 23127344
+date: Seminar F3 · 12/2026
+mdc: true
+infoLine: true
+transition: slide-left
+fonts:
+  sans: Nunito Sans
+  mono: JetBrains Mono
+drawings:
+  persist: false
+export:
+  format: pdf
+  timeout: 60000
+  dark: false
+  withClicks: false
+layout: cover
+---
+
+# Does an LLM reviewer catch <br /> the bugs our tests miss?
+
+<h2 class="text-center mb-4">Seminar F3 · Agent code review in CI</h2>
+
+<p class="text-center! mx-auto max-w-150">We seeded 20 bugs into a small web app and measured what an AI review step adds to a CI gate that already runs tests.</p>
+
+<ul class="list-none! *:text-left w-max mx-auto! mt-4!">
+  <li>CSC13114 Advanced Web Application Development · 23KTPM1</li>
+  <li>23127178 · Lê Nhựt Duy</li>
+  <li>23127334 · [B]</li>
+  <li>23127344 · [C]</li>
+</ul>
+
+<!--
+[A · ~20s] Em chào thầy và các bạn. Nhóm em gồm Duy, [B] và [C], làm topic F3: Agent code review in CI.
+-->
+
+---
+section: Question
+title: The question
+---
+
+# 1. The question
+
+<TheoryItem title="Research question">
+
+Is an LLM reviewer worth adding to a CI gate that **already runs lint, unit and contract tests**? <br />
+Baseline: the same gate without the reviewer.
+
+</TheoryItem>
+
+<div class="grid grid-cols-3 gap-4 mt-4">
+<TheoryItem title="Catch">
+
+How many seeded bugs **that the tests miss** does it block?
+
+<span class="hl">% of 10</span>
+
+</TheoryItem>
+<TheoryItem title="False alarm">
+
+How many **clean PRs** does it wrongly block?
+
+<span class="hl">% of 10</span>
+
+</TheoryItem>
+<TheoryItem title="Cost">
+
+What does it add to **every PR**?
+
+<span class="hl">seconds and USD</span>
+
+</TheoryItem>
+</div>
+
+<!--
+[A · ~30s] Câu hỏi của nhóm: CI đã có lint và test, thì gắn thêm AI review có đáng không? Đo ba thứ: % bug test bỏ sót mà AI chặn, % PR sạch bị chặn nhầm, và giây + tiền mỗi PR. Baseline là cùng CI nhưng không có AI.
+-->
+
+---
+section: Question
+title: Why ask
+layout: two-cols-header
+---
+
+# 1. Why ask: tests only check what someone wrote a test for
+
+::left::
+
+### The contract says
+
+- "A student of <span class="hl">another</span> class gets the same 404 as a missing lab."
+- "The review queue is for <span class="hl">staff</span> only."
+- "Bad input is a <span class="hl">4xx</span>, never a crash."
+
+::right::
+
+### The tests check
+
+- A student of <span class="hl">this</span> class gets 403. ✓
+- Nothing about the queue. ✗
+- Nothing about bad input. ✗
+
+<p class="mt-6! italic">A PR can break the left column and still go green. Can a reviewer that reads the diff and the contract close that gap?</p>
+
+<!--
+[A · ~30s] Test chỉ kiểm tra những gì người viết test nghĩ tới. Ví dụ b14: PR lỡ cho sinh viên xem danh sách bài cần chấm. Không test nào kiểm, CI vẫn xanh.
+-->
+
+---
+section: Method
+title: One change
+---
+
+# 2. Method: baseline and change differ in exactly one step
+
+<div class="grid grid-cols-2 gap-4">
+<TheoryItem title="Baseline · npm run check">
+
+ESLint · Prettier · 5 unit tests · 9 contract tests
+
+</TheoryItem>
+<TheoryItem title="Change · npm run check + one reviewer call">
+
+Diff + contract in, JSON verdict out. Blocks only on 7 listed bug classes; **uncertain means pass**.
+
+</TheoryItem>
+</div>
+
+<TheoryItem title="Held fixed">
+
+- Same clean app (course session-7 starter, made clean) · same 30 PRs · same prompt
+- Model <span class="hl">gemini-3.5-flash-lite</span> · temperature 0 · max 1024 output tokens · one call per PR
+- Same machine: Apple M2 Pro · macOS 26.1 · Node 22.23.1
+
+</TheoryItem>
+
+<!--
+[A · ~40s] Hai phiên bản chỉ khác đúng một bước: thêm một lần gọi model, đưa diff + contract, nhận JSON. Giữ cố định app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.
+-->
+
+---
+section: Method
+title: The corpus
+---
+
+# 2. Method: 30 fake pull requests against a clean app
+
+<div class="grid grid-cols-3 gap-4">
+<TheoryItem title="Bugs the tests catch">
+<div class="big-num">10</div>
+
+403 vs 404, admin locked out, write before the access check, wrong error format, repeat publish moves the time…
+
+</TheoryItem>
+<TheoryItem title="Bugs the tests miss">
+<div class="big-num">10</div>
+
+SQL injection via the token, students read the queue, anyone can review, admin skips the 409…
+
+</TheoryItem>
+<TheoryItem title="Clean changes">
+<div class="big-num">10</div>
+
+Renames, refactors, comments, an extracted helper: behaviour unchanged.
+
+</TheoryItem>
+</div>
+
+Every missed bug has a **probe**: it passes on the clean app and fails on the patched one (`npm run verify-corpus`).
+
+<!--
+[A · ~30s] 30 PR giả: 10 bug test bắt được, 10 bug test bỏ sót (mỗi bug có probe chứng minh), 10 PR sạch. Giờ mời [B].
+-->
+
+---
+section: Method
+title: How a run works
+---
+
+# 2. Method: every PR, every run, tests first, then the reviewer
+
+<div class="flex items-center gap-2 mt-2">
+  <div class="step flex-1"><b>1 · apply</b><br />Patch a fresh copy of the clean app</div>
+  <div class="text-2xl">→</div>
+  <div class="step flex-1"><b>2 · baseline</b><br /><code>npm run check</code>: red or green</div>
+  <div class="text-2xl">→</div>
+  <div class="step flex-1"><b>3 · change</b><br />Reviewer reads diff + contract</div>
+  <div class="text-2xl">→</div>
+  <div class="step flex-1"><b>4 · score</b><br />Logged to <code>results/</code>, 30 PRs × 5 runs</div>
+</div>
+
+<div class="grid grid-cols-3 gap-4 mt-4">
+<TheoryItem title="Caught">
+
+Blocks **and** quotes a line the patch changed.
+
+</TheoryItem>
+<TheoryItem title="False alarm">
+
+Blocks a clean PR.
+
+</TheoryItem>
+<TheoryItem title="Invented">
+
+Quotes a line that is not in the diff.
+
+</TheoryItem>
+</div>
+
+Scored by code (`scripts/score.js`), not by an LLM judge.
+
+<!--
+[B · ~35s] Cảm ơn Duy. Chấm hoàn toàn bằng code: bắt được = chặn VÀ trích đúng dòng PR sửa. Chặn PR sạch là báo nhầm. Trích dòng không có trong diff là bịa.
+-->
+
+---
+section: Results
+title: The measurement
+---
+
+# 3. One command, five runs, every reply recorded
+
+<pre class="term"><span class="dim">$</span> npm run measure
+<span class="dim">run 1</span> b01   bug    tests:<span class="bad">red  </span>  agent:<span class="ok">caught</span>
+<span class="dim">run 1</span> b12   bug    tests:<span class="ok">green</span>  agent:<span class="ok">caught</span>
+<span class="dim">run 1</span> b14   bug    tests:<span class="ok">green</span>  agent:<span class="bad">missed</span>
+<span class="dim">run 1</span> b20   bug    tests:<span class="ok">green</span>  agent:<span class="ok">caught</span>
+<span class="dim">run 1</span> c04   clean  tests:<span class="ok">green</span>  agent:<span class="ok">ok</span>
+<span class="dim">…  30 PRs × 5 runs → results/summary.md</span>
+
+<span class="dim">$</span> npm run measure -- --replay   <span class="dim"># no key, no cost: re-scores the recorded replies</span></pre>
+
+Lines copied from the official run log (`results/run-1/`). Every raw model reply is in `results/raw/`.
+
+<!--
+[B · ~1:15] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
+-->
+
+---
+section: Results
+title: The headline
+layout: center
+---
+
+<div class="text-center">
+
+<div class="big-num" style="font-size: 150px">7 / 10</div>
+
+<h2 class="mt-6!">bugs that our tests missed were blocked by the reviewer, on the right line</h2>
+
+<p class="text-center! text-[20px]!">The same 7 in <b>every one of the 5 runs</b>, with <b>no clean PR blocked</b>.</p>
+
+</div>
+
+<!--
+[B · ~35s] Con số chính: 7 trên 10 bug test bỏ sót bị AI chặn đúng dòng, cả 5 lần giống hệt nhau, và 0 PR sạch bị chặn nhầm.
+-->
+
+---
+section: Results
+title: The numbers
+---
+
+# 3. What each gate caught (median of 5 runs)
+
+| Metric | Median | Min–max |
+|---|---:|---:|
+| Baseline gate catches, of 20 bugs | 10 / 20 | 10–10 |
+| Reviewer catches, of the 10 bugs the tests miss | **7 / 10** | 7–7 |
+| Gate with reviewer catches, of 20 bugs | **17 / 20** | 17–17 |
+| False alarms, of 10 clean PRs | **0 / 10** | 0–0 |
+| Invented findings per run | 0 | 0–0 |
+
+<TheoryItem title="Never caught (0 of 5 runs)">
+
+**b02** any decision accepted → 500 · **b14** students read the review queue · **b16** unsure verdicts deduct marks. <br />
+All three break a rule that is <span class="hl">not in the contract the reviewer reads</span>.
+
+</TheoryItem>
+
+<!--
+[B · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7. Mời [C].
+-->
+
+---
+section: Results
+title: The cost
+---
+
+# 3. What one PR pays for the extra reader
+
+<div class="grid grid-cols-3 gap-4">
+<TheoryItem title="Tests alone">
+<div class="big-num">2.3 s</div>
+
+median per PR
+
+</TheoryItem>
+<TheoryItem title="Reviewer adds">
+<div class="big-num">+3.7 s</div>
+
+median per PR
+
+</TheoryItem>
+<TheoryItem title="Money">
+<div class="big-num">0.0005</div>
+
+USD per PR at the Standard price (1,242 in + 62 out tokens). Billed on the free tier: 0.
+
+</TheoryItem>
+</div>
+
+The hidden cost is people: every false alarm is a PR someone must read twice. We measured **0 per 10 clean PRs**, in all 5 runs.
+
+<p class="text-sm! opacity-70">Prices from the provider's pricing page, read 2026-12-06 (SOURCES.md).</p>
+
+<!--
+[C · ~30s] Cảm ơn [B]. Cái giá: +3,7 giây mỗi PR trên gate 2,3 giây; khoảng 1.242 token vào, 62 ra; 0 đồng free tier, khoảng 0,0005 USD theo giá Standard. 0 báo nhầm nên không tốn công người.
+-->
+
+---
+section: Verdict
+title: In a real pull request
+layout: two-cols-header
+---
+
+# 4. The same reviewer, as a CI job
+
+::left::
+
+<TheoryItem title="gates · required">
+
+Tests decide the merge: `main` is protected and **gates** must be green.
+
+</TheoryItem>
+
+<TheoryItem title="agent-review">
+
+Posts a review with a comment on each line it quotes, and fails the job when it blocks. An API error never blocks.
+
+</TheoryItem>
+
+<p class="text-[15px]! leading-6!"><b>PR #4</b>: a "refactor" that is bug b20, tests green, blocked on line 34. <b>PR #3</b>: a new feature, blocked on commit 1, passed after the fix.</p>
+
+::right::
+
+<img src="/img/pr4-review.png" class="rounded-lg shadow max-h-88 mx-auto" alt="PR #4: agent-review comments HIGH unsafe input on app/src/app.js line 34" />
+
+<!--
+[C · ~30s] Trên GitHub: job agent-review comment thẳng lên dòng lỗi. PR #4 (refactor có SQL injection): test xanh, AI chặn ở app.js dòng 34. PR #3: feature unpublish, AI chặn bản đầu, cho qua bản sửa.
+-->
+
+---
+section: Verdict
+title: Recommendation
+---
+
+# 4. Recommendation
+
+<h2 class="mb-3!">Add it as a blocking step, when the rules are written down and the diff shows the change.</h2>
+
+<div class="grid grid-cols-2 gap-4">
+<TheoryItem title="Use it when">
+
+- The contract states rules no test covers
+- PRs are small; access checks, error formats and SQL change often
+- Here: **10/20 → 17/20** bugs blocked, **0** false alarms, **under 4 s** per PR
+
+</TheoryItem>
+<TheoryItem title="Don't rely on it when">
+
+- The rule is not in what it reads (all 3 misses): write that test instead
+- As a replacement for tests: never
+- Large diffs or a vague contract: start in warn mode, count false alarms first
+
+</TheoryItem>
+</div>
+
+<p class="italic">Either way: the tests stay the gate. The reviewer only adds to it.</p>
+
+<!--
+[C · ~40s] Khuyến nghị: nên gắn để chặn thật khi luật đã được viết ra và diff cho thấy thay đổi. Không trông cậy khi luật nằm ngoài những gì nó đọc: viết test. Không thay test. Diff lớn: chạy warn mode trước.
+-->
+
+---
+section: Verdict
+title: Limits
+---
+
+# 4. Limits: what would change the result
+
+<div class="grid grid-cols-2 gap-x-4">
+<TheoryItem title="Our corpus">
+
+One small app; 20 bugs we wrote ourselves. Real bugs are messier and spread over more files.
+
+</TheoryItem>
+<TheoryItem title="What the reviewer sees">
+
+Only the diff and the contract, not the rest of the code.
+
+</TheoryItem>
+<TheoryItem title="The prompt">
+
+It lists the bug classes our corpus draws from; a generic prompt may catch less.
+
+</TheoryItem>
+<TheoryItem title="One model, one prompt">
+
+Another model or tool may trade recall for precision. We tested one: gemini-3.5-flash-lite.
+
+</TheoryItem>
+</div>
+
+<!--
+[C · ~30s] Giới hạn: bộ bug tự viết, app nhỏ, prompt liệt kê đúng 7 loại lỗi, một model. Diff lớn, contract mơ hồ hay model khác có thể ra kết quả khác.
+-->
+
+---
+section: Verdict
+title: Re-run it yourself
+---
+
+# 4. Re-run it yourself, from a fresh clone, without a key
+
+```bash
+git clone https://github.com/DuyITLOR/agent-review-ci.git
+cd agent-review-ci
+npm run setup
+npm run verify-corpus
+npm run measure -- --replay
+```
+
+<div class="text-center mt-8">
+  <h1 class="inline-block! w-auto! rounded-2xl px-8! text-4xl!">Thank you. Questions?</h1>
+</div>
+
+<!--
+[C · ~25s] Ai cũng chạy lại được: clone, npm run setup, npm run measure -- --replay, không cần key. Kết luận: AI review bắt phần lớn bug test bỏ sót, gần như miễn phí, nhưng chỉ bắt được những gì nó được đọc. Cảm ơn thầy và các bạn.
+-->
