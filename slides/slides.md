@@ -139,7 +139,50 @@ Diff + contract in, JSON verdict out. Blocks only on 7 listed bug classes; **unc
 </TheoryItem>
 
 <!--
-[A · ~40s] Hai phiên bản chỉ khác đúng một bước: thêm một lần gọi model, đưa diff + contract, nhận JSON. Giữ cố định app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.
+[A · ~35s] Hai phiên bản chỉ khác đúng một bước: thêm một lần gọi model, đưa diff + contract, nhận JSON. Giữ cố định app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.
+-->
+
+---
+section: Method
+title: How it is built
+layout: two-cols-header
+---
+
+# 2. Method: how the agent review is built
+
+::left::
+
+<div class="flex flex-col gap-1 text-[15px]">
+  <div class="step"><b>Pull request opened</b> → GitHub Actions <code>ci.yml</code></div>
+  <div class="grid grid-cols-2 gap-2">
+    <div class="step"><b>gates</b> (required)<br /><code>npm run check</code>: lint · format · unit · contract</div>
+    <div class="step"><b>agent-review</b><br /><code>scripts/ci-review.js</code></div>
+  </div>
+  <div class="text-center">↓ PR diff + <code>app/docs/contract/*.md</code></div>
+  <div class="step"><code>reviewer/index.js</code> + fixed <code>prompt.md</code> → Gemini API</div>
+  <div class="text-center">↓ JSON: <code>{block, findings: [quote, rule, reason]}</code></div>
+  <div class="step">PR review: <b>a comment on each quoted line</b>; job fails if it blocks</div>
+</div>
+
+::right::
+
+<TheoryItem title="Setup: 1 secret + 3 variables">
+
+- `REVIEWER_API_KEY` (Gemini key)
+- `REVIEWER_PROVIDER`, `REVIEWER_BASE_URL`, `REVIEWER_MODEL`
+
+</TheoryItem>
+
+<TheoryItem title="Repo">
+
+`app/` clean app · `reviewer/` prompt + model call · `corpus/` 30 patches · `scripts/` measure, score, CI · `results/` every run
+
+</TheoryItem>
+
+<p class="text-[15px]! leading-6!">The measurement calls the <b>same</b> <code>reviewer/index.js</code>.</p>
+
+<!--
+[A · ~30s] Giới thiệu cách dựng: PR mở thì GitHub Actions chạy 2 job. gates = test. agent-review = lấy diff + contract, gọi Gemini với prompt cố định, nhận JSON, comment lên từng dòng. Setup: 1 secret + 3 biến. Phần đo dùng lại đúng reviewer này.
 -->
 
 ---
@@ -237,7 +280,7 @@ title: The measurement
 Lines copied from the official run log (`results/run-1/`). Every raw model reply is in `results/raw/`.
 
 <!--
-[B · ~1:15] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
+[B · ~50s] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
 -->
 
 ---
