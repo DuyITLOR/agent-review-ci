@@ -4,7 +4,7 @@
 // deduction the TA declared. The mark never goes below 0.
 export function markFor(verdicts) {
   const lost = verdicts
-    .filter((v) => v.verdict === 'violation' && v.decision !== 'overturn')
+    .filter((v) => v.verdict === 'violation')
     .reduce((sum, v) => sum + v.deduction, 0);
   return Math.max(0, 10 - lost);
 }
