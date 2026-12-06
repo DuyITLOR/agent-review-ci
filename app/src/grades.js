@@ -2,6 +2,10 @@
 
 // A mark out of 10: each constraint the TA upheld as a violation takes off the
 // deduction the TA declared. The mark never goes below 0.
+/**
+ * @param {{ verdict: string, decision?: string, deduction: number }[]} verdicts
+ * @returns {number} the mark, 0 to 10
+ */
 export function markFor(verdicts) {
   const lost = verdicts
     .filter((v) => v.verdict === 'violation' && v.decision !== 'overturn')
