@@ -119,7 +119,9 @@ change.** On this app it turned a gate that let half the seeded bugs through int
 **Re-run.** From a fresh clone: `npm run setup`, then `npm run measure -- --replay` re-runs the
 gate and re-scores the saved replies without a key; `npm run verify-report` checks that the table
 above is generated from `results/summary.json`. A live run needs a Gemini key in `.env`
-(`.env.example`); a new model run need not reproduce the same replies.
+(`.env.example`); a new model run need not reproduce the same replies. Checked on 2026-12-06: a
+fresh clone with no `.env` ran `npm run setup` and `npm run measure -- --replay`; every scored
+metric in every run matched `results/summary.json` (only the re-measured gate wall time differs).
 
 ## 6. Sources
 
