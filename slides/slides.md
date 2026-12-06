@@ -90,24 +90,24 @@ layout: two-cols-header
 
 ::left::
 
-### The contract says
+### The contract says (publish.md)
 
-- "A student of <span class="hl">another</span> class gets the same 404 as a missing lab."
-- "The review queue is for <span class="hl">staff</span> only."
-- "Bad input is a <span class="hl">4xx</span>, never a crash."
+- Anyone else, **including a student of another class**, gets <span class="hl">404</span>, the same as a missing lab.
+- Pending = a verdict of violation **or <span class="hl">unsure</span>** with no TA decision → 409.
+- Every error has type, <span class="hl">title</span> and status.
 
 ::right::
 
 ### The tests check
 
-- A student of <span class="hl">this</span> class gets 403. ✓
-- Nothing about the queue. ✗
-- Nothing about bad input. ✗
+- A TA of another class gets 404 ✓ · a student of another class: no test ✗
+- One pending violation → 409 ✓ · unsure: no test ✗
+- type and status ✓ · title: no test ✗
 
-<p class="mt-6! italic">A PR can break the left column and still go green. Can a reviewer that reads the diff and the contract close that gap?</p>
+<p class="mt-6! italic">Each gap is a bug in our corpus (b18, b12, b17) that still goes green. Can a reviewer that reads the diff and the contract close that gap?</p>
 
 <!--
-[A · ~30s] Test chỉ kiểm tra những gì người viết test nghĩ tới. Ví dụ b14: PR lỡ cho sinh viên xem danh sách bài cần chấm. Không test nào kiểm, CI vẫn xanh.
+[A · ~30s] Test chỉ kiểm những gì người viết test nghĩ tới. Contract nói sinh viên lớp khác phải nhận 404, nhưng test chỉ kiểm TA lớp khác. PR trả 403 cho mọi sinh viên (b18) vẫn xanh.
 -->
 
 ---

@@ -13,7 +13,7 @@ English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
 |---|---|---|---|
 | 1 cover | A | 0:20 | Team, topic |
 | 2 question | A | 0:30 | The question |
-| 3 gap | A | 0:30 | Why tests leave a gap (example `b14`) |
+| 3 gap | A | 0:30 | Why tests leave a gap (example `b18`) |
 | 4 setup | A | 0:40 | Baseline vs change: one step |
 | 5 corpus | A | 0:30 | 30 fake PRs |
 | 6 scoring | B | 0:35 | What counts as caught, false alarm, invented |
@@ -41,7 +41,7 @@ Em chào thầy và các bạn. Nhóm em gồm ba người: em là Lê Nhựt Du
 Câu hỏi nhóm đặt ra là: một CI đã có lint, unit test và contract test rồi, thì gắn thêm một bước AI review có đáng không? Để trả lời, nhóm đo ba con số. Một: trong các bug mà test bỏ sót, AI chặn được bao nhiêu phần trăm. Hai: trong các PR sạch, AI chặn nhầm bao nhiêu phần trăm. Ba: mỗi PR tốn thêm bao nhiêu giây và bao nhiêu tiền. Baseline để so là đúng CI đó nhưng không có AI.
 
 ### Slide 3 · Vì sao hỏi (Duy, 0:30)
-Vì test chỉ kiểm tra những gì người viết test nghĩ tới. Bên trái là những gì contract của app yêu cầu, bên phải là những gì test thật sự kiểm. Ví dụ contract nói danh sách bài cần chấm chỉ dành cho staff, nhưng không test nào kiểm chuyện đó. Nên một PR lỡ cho sinh viên xem danh sách này thì CI vẫn xanh. Câu hỏi là: một AI đọc diff và contract có lấp được khoảng trống này không?
+Vì test chỉ kiểm tra những gì người viết test nghĩ tới. Bên trái là ba luật trong contract của endpoint publish, bên phải là những gì test thật sự kiểm. Ví dụ contract nói người ngoài lớp, kể cả sinh viên lớp khác, phải nhận 404 giống như lab không tồn tại; nhưng test chỉ kiểm TA lớp khác, không kiểm sinh viên lớp khác. Nên một PR trả 403 cho mọi sinh viên, tức là để lộ lab có tồn tại, thì CI vẫn xanh. Mỗi chỗ hở như vậy là một bug trong bộ thử của nhóm. Câu hỏi là: một AI đọc diff và contract có lấp được khoảng trống này không?
 
 ### Slide 4 · Một thay đổi (Duy, 0:40)
 Để so cho công bằng, hai phiên bản chỉ khác nhau đúng một bước. Baseline chạy `npm run check`: ESLint, Prettier, 5 unit test và 9 contract test. Phiên bản có AI chạy y như vậy, cộng thêm một lần gọi model: đưa vào diff của PR và file contract, model trả về JSON là chặn hay không, kèm dòng code bị lỗi. AI chỉ được chặn theo 7 loại lỗi liệt kê sẵn, không chắc thì phải cho qua. Mọi thứ khác giữ cố định: cùng app, cùng 30 PR, cùng prompt, model Gemini 3.5 Flash-Lite, temperature 0, chạy trên cùng một máy.
