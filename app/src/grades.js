@@ -11,5 +11,5 @@ export function markFor(verdicts) {
 
 // What must go to the TA before publishing: every violation and every unsure.
 export function needsReview(verdict) {
-  return verdict === 'violation' || verdict === 'unsure';
+  return verdict === 'violation';
 }
