@@ -78,7 +78,7 @@ export function createApp(db) {
         }
         return problem(res, 404, 'not-found', 'No such lab');
       }
-      if (!lab.published_at) {
+      if (!lab.published_at && me.role !== 'admin') {
         const pending = q.byLab
           .all(lab.id)
           .filter((s) => needsReview(s.verdict) && !s.decision).length;
