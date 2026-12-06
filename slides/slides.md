@@ -30,12 +30,12 @@ layout: cover
 <ul class="list-none! *:text-left w-max mx-auto! mt-4!">
   <li>CSC13114 Advanced Web Application Development · 23KTPM1</li>
   <li>23127178 · Lê Nhựt Duy</li>
-  <li>23127334 · [B]</li>
-  <li>23127344 · [C]</li>
+  <li>23127334 · Nguyễn Thành Dâng</li>
+  <li>23127344 · Trương Thành Đạt</li>
 </ul>
 
 <!--
-[A · ~20s] Em chào thầy và các bạn. Nhóm em gồm Duy, [B] và [C], làm topic F3: Agent code review in CI.
+[A · ~20s] Em chào thầy và các bạn. Nhóm em gồm Duy, Dâng và Đạt, làm topic F3: Agent code review in CI.
 -->
 
 ---
@@ -173,7 +173,7 @@ Renames, refactors, comments, an extracted helper: behaviour unchanged.
 Every missed bug has a **probe**: it passes on the clean app and fails on the patched one (`npm run verify-corpus`).
 
 <!--
-[A · ~30s] 30 PR giả: 10 bug test bắt được, 10 bug test bỏ sót (mỗi bug có probe chứng minh), 10 PR sạch. Giờ mời [B].
+[A · ~30s] 30 PR giả: 10 bug test bắt được, 10 bug test bỏ sót (mỗi bug có probe chứng minh), 10 PR sạch. Giờ mời Dâng.
 -->
 
 ---
@@ -283,7 +283,7 @@ All three break a rule that is <span class="hl">not in the contract the reviewer
 </TheoryItem>
 
 <!--
-[B · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7. Mời [C].
+[B · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7. Mời Đạt.
 -->
 
 ---
@@ -319,7 +319,7 @@ The hidden cost is people: every false alarm is a PR someone must read twice. We
 <p class="text-sm! opacity-70">Prices from the provider's pricing page, read 2026-12-06 (SOURCES.md).</p>
 
 <!--
-[C · ~30s] Cảm ơn [B]. Cái giá: +3,7 giây mỗi PR trên gate 2,3 giây; khoảng 1.242 token vào, 62 ra; 0 đồng free tier, khoảng 0,0005 USD theo giá Standard. 0 báo nhầm nên không tốn công người.
+[C · ~30s] Cảm ơn Dâng. Cái giá: +3,7 giây mỗi PR trên gate 2,3 giây; khoảng 1.242 token vào, 62 ra; 0 đồng free tier, khoảng 0,0005 USD theo giá Standard. 0 báo nhầm nên không tốn công người.
 -->
 
 ---

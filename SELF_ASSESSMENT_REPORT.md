@@ -1,5 +1,8 @@
 # Self-assessment
 
+**Team:** 23127178 Lê Nhựt Duy · 23127334 Nguyễn Thành Dâng · 23127344 Trương Thành Đạt  
+**Repository:** https://github.com/DuyITLOR/agent-review-ci
+
 *(Draft. Use the course template on Classroom; score criterion 4 on the recording. The total
 here is the number in the zip's file name.)*
 

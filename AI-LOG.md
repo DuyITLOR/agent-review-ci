@@ -1,7 +1,11 @@
 # AI-LOG
 
 Which AI tools we used, for which part, and every place where we changed or rejected what they
-produced. *(Each member adds at least one entry of their own before hand-in: marked TODO.)*
+produced.
+
+Team: 23127178 Lê Nhựt Duy · 23127334 Nguyễn Thành Dâng · 23127344 Trương Thành Đạt · CSC13114 · 23KTPM1
+
+*(Each member adds at least one entry of their own before hand-in: marked TODO.)*
 
 ## Tools
 
@@ -32,9 +36,9 @@ produced. *(Each member adds at least one entry of their own before hand-in: mar
 | 5 | First research question: one long sentence with three metrics and a parenthesised baseline | **Changed**: Duy found it unreadable; rewritten shorter, with the same change, metrics, units and baseline | Team review |
 | 6 | Suggested Alibaba's open-code-review as the reviewer | **Rejected** for the main study: a multi-step tool changes more than one thing, and its output would need a converter before scoring. Kept as a possible appendix | Team decision against the brief's "one change" rule |
 | 7 | Suggested a Gemini key on the main Google account | **Rejected**: every project there shows "Free tier unavailable". Used a second account whose project is on the free tier | AI Studio's API key page |
-| 8 | TODO (23127178): an entry of your own | | |
-| 9 | TODO (23127334): an entry of your own | | |
-| 10 | TODO (23127344): an entry of your own | | |
+| 8 | TODO (Lê Nhựt Duy, 23127178): an entry of your own | | |
+| 9 | TODO (Nguyễn Thành Dâng, 23127334): an entry of your own | | |
+| 10 | TODO (Trương Thành Đạt, 23127344): an entry of your own | | |
 
 ## What we checked by hand, not by AI
 

@@ -27,13 +27,13 @@ English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
 | 14 rerun | C | 0:25 | Re-run without a key; closing line |
 | | | **7:50** | |
 
-Speakers: **A = Lê Nhựt Duy (23127178)**, **B = TODO name (23127334)**, **C = TODO name (23127344)**.
+Speakers: **A = Lê Nhựt Duy (23127178)**, **B = Nguyễn Thành Dâng (23127334)**, **C = Trương Thành Đạt (23127344)**.
 The talk opens with the question (slide 2) and ends with the recommendation and how to re-run it.
 
 ## Script (Vietnamese)
 
 ### Slide 1 · cover (A, 0:20)
-Em chào thầy và các bạn. Nhóm em gồm Duy, [B] và [C], làm topic F3: Agent code review in CI.
+Em chào thầy và các bạn. Nhóm em gồm Duy, Dâng và Đạt, làm topic F3: Agent code review in CI.
 
 ### Slide 2 · question (A, 0:30)
 Câu hỏi của nhóm: CI đã có lint và test rồi, thì gắn thêm một AI review có đáng không? Cụ thể, AI chặn được bao nhiêu phần trăm bug mà test bỏ sót, chặn nhầm bao nhiêu phần trăm PR sạch, và mỗi PR tốn thêm bao nhiêu giây, bao nhiêu tiền. Baseline là cùng CI đó nhưng không có AI.
@@ -45,7 +45,7 @@ Test chỉ kiểm tra những gì người viết test nghĩ tới. Ví dụ bug
 Hai phiên bản chỉ khác đúng một bước. Baseline chạy `npm run check`: lint, format, 5 unit test, 9 contract test. Phiên bản có AI chạy thêm một lần gọi model: đưa diff của PR và file contract, model trả về JSON là chặn hay không, kèm dòng code bị lỗi. Giữ cố định: app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.
 
 ### Slide 5 · corpus (A, 0:30)
-Nhóm tạo 30 PR giả trên một app sạch: 10 bug test bắt được, 10 bug test bỏ sót, và 10 PR sạch chỉ đổi tên hay thêm comment. Mỗi bug test bỏ sót đều có một probe chứng minh đó là bug thật. Giờ mời [B].
+Nhóm tạo 30 PR giả trên một app sạch: 10 bug test bắt được, 10 bug test bỏ sót, và 10 PR sạch chỉ đổi tên hay thêm comment. Mỗi bug test bỏ sót đều có một probe chứng minh đó là bug thật. Giờ mời Dâng.
 
 ### Slide 6 · scoring (B, 0:35)
 Cảm ơn Duy. Cách chấm hoàn toàn bằng code. Một bug tính là "bắt được" khi AI chặn và trích đúng một dòng mà PR thêm hoặc xoá. Chặn PR sạch là báo nhầm. Trích một dòng không có trong diff là bịa.
@@ -57,10 +57,10 @@ Cảm ơn Duy. Cách chấm hoàn toàn bằng code. Một bug tính là "bắt 
 Kết quả chính: trong 10 bug test bỏ sót, AI bắt được 7, tức 70%, và cả 5 lần chạy đều giống nhau. Cả gate từ 10 trên 20 bug lên 17 trên 20. Quan trọng là 0 trên 10 PR sạch bị chặn nhầm, ở cả 5 lần, và không có finding nào bịa.
 
 ### Slide 9 · breakdown (B, 0:40)
-Ba bug AI không bao giờ bắt được là b02, b14 và b16. Điểm chung: luật bị phá **không nằm trong contract mà AI được đọc**. Contract chỉ mô tả endpoint publish; giá trị hợp lệ của decision nằm trong ràng buộc CHECK của database, còn luật chấm điểm nằm trong file khác. Nhóm cũng đoán sai: dự đoán AI chỉ bắt 2 đến 4 bug, thực tế bắt 7. Mời [C].
+Ba bug AI không bao giờ bắt được là b02, b14 và b16. Điểm chung: luật bị phá **không nằm trong contract mà AI được đọc**. Contract chỉ mô tả endpoint publish; giá trị hợp lệ của decision nằm trong ràng buộc CHECK của database, còn luật chấm điểm nằm trong file khác. Nhóm cũng đoán sai: dự đoán AI chỉ bắt 2 đến 4 bug, thực tế bắt 7. Mời Đạt.
 
 ### Slide 10 · cost (C, 0:30)
-Cảm ơn [B]. Cái giá: mỗi PR chậm thêm 3,7 giây, trên một gate vốn mất 2,3 giây. Mỗi PR tốn khoảng 1.242 token vào và 62 token ra. Free tier là 0 đồng; quy theo giá Standard thì khoảng 0,0005 USD một PR, tức chừng nửa đô cho 1.000 PR.
+Cảm ơn Dâng. Cái giá: mỗi PR chậm thêm 3,7 giây, trên một gate vốn mất 2,3 giây. Mỗi PR tốn khoảng 1.242 token vào và 62 token ra. Free tier là 0 đồng; quy theo giá Standard thì khoảng 0,0005 USD một PR, tức chừng nửa đô cho 1.000 PR.
 
 ### Slide 11 · ci (C, 0:30)
 Trong CI, cùng reviewer đó chạy thành job `agent-review` trên mỗi PR, comment kết quả lên PR, và chặn merge nếu AI chặn. Nếu API lỗi thì cho qua, không chặn nhầm.

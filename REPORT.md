@@ -2,7 +2,8 @@ https://github.com/DuyITLOR/agent-review-ci
 
 # Does an LLM reviewer in CI catch the bugs our tests miss?
 
-**AWAD 23KTPM1 · F3 · 23127178–23127334–23127344 · December 2026**
+**AWAD 23KTPM1 · F3 · December 2026**  
+**Team:** 23127178 Lê Nhựt Duy · 23127334 Nguyễn Thành Dâng · 23127344 Trương Thành Đạt
 
 ## 1. Question
 

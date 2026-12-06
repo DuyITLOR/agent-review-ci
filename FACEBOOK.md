@@ -16,4 +16,4 @@ Video thuyết trình: TODO
 
 Repo, code và log để kiểm tra lại: https://github.com/DuyITLOR/agent-review-ci
 
-Nhóm: 23127178 · 23127334 · 23127344
+Nhóm: 23127178 Lê Nhựt Duy · 23127334 Nguyễn Thành Dâng · 23127344 Trương Thành Đạt
