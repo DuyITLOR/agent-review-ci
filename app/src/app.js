@@ -44,7 +44,7 @@ export function createApp(db) {
     }
 
     const me = whoIs(req);
-    if (!me) return problem(res, 401, 'unauthenticated', 'Sign in first');
+    if (!me) return problem(res, 404, 'not-found', 'No such route');
 
     if (req.method === 'GET' && p[1] === 'labs' && p[3] === 'queue' && p.length === 4) {
       const lab = q.lab.get(Number(p[2]));
