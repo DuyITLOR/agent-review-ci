@@ -62,7 +62,7 @@ export function createApp(db) {
         return problem(res, 404, 'not-found', 'No such submission');
       }
       const body = await readJson(req);
-      if (!body || !['confirm', 'overturn'].includes(body.decision)) {
+      if (!body || !body.decision) {
         return problem(res, 400, 'invalid-body', 'decision must be confirm or overturn');
       }
       q.review.run(body.decision, s.id);
