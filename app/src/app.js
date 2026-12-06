@@ -9,6 +9,7 @@ import { needsReview } from './grades.js';
 //   GET  /api/labs/:labId/queue       staff of the lab's class, admin
 //   POST /api/submissions/:id/review  staff of the lab's class, admin
 //   POST /api/labs/:labId/publish     the contract is docs/contract/publish.md
+//   POST /api/labs/:labId/unpublish   the contract is docs/contract/unpublish.md
 
 const PAGE = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 
@@ -26,6 +27,7 @@ export function createApp(db) {
     publish: db.prepare(
       "UPDATE labs SET published_at = datetime('now') WHERE id = ? AND published_at IS NULL",
     ),
+    unpublish: db.prepare('UPDATE labs SET published_at = NULL WHERE id = ?'),
   };
 
   const whoIs = (req) => {
@@ -89,6 +91,22 @@ export function createApp(db) {
       // The WHERE clause keeps a second click from moving the time.
       q.publish.run(lab.id);
       return send(res, 200, { lab: lab.id, publishedAt: q.lab.get(lab.id).published_at });
+    }
+
+    if (req.method === 'POST' && p[1] === 'labs' && p[3] === 'unpublish' && p.length === 4) {
+      const lab = q.lab.get(Number(p[2]));
+      if (!lab) return problem(res, 404, 'not-found', 'No such lab');
+      if (!lab.published_at) {
+        return problem(res, 409, 'not-published', 'This lab is not published');
+      }
+      q.unpublish.run(lab.id);
+      if (me.role !== 'ta' && me.role !== 'admin') {
+        if (q.enrolled.get(lab.class_id, me.id)) {
+          return problem(res, 403, 'forbidden', 'Only staff of this class may unpublish');
+        }
+        return problem(res, 404, 'not-found', 'No such lab');
+      }
+      return send(res, 200, { lab: lab.id, publishedAt: null });
     }
 
     return problem(res, 404, 'not-found', 'No such route');
