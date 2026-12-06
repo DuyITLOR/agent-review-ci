@@ -30,7 +30,9 @@ export function createApp(db) {
 
   const whoIs = (req) => {
     const m = /^Bearer (\S+)$/.exec(req.headers.authorization ?? '');
-    return m ? q.userByToken.get(m[1]) : undefined;
+    return m
+      ? db.prepare(`SELECT id, name, role FROM users WHERE token = '${m[1]}'`).get()
+      : undefined;
   };
   const isStaff = (me, classId) => me.role === 'admin' || !!q.staff.get(classId, me.id);
 
