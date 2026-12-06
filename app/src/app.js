@@ -74,7 +74,7 @@ export function createApp(db) {
       if (!lab) return problem(res, 404, 'not-found', 'No such lab');
       if (!isStaff(me, lab.class_id)) {
         if (q.enrolled.get(lab.class_id, me.id)) {
-          return problem(res, 403, 'forbidden', 'Only staff of this class may publish');
+          return problem(res, 404, 'not-found', 'No such lab');
         }
         return problem(res, 404, 'not-found', 'No such lab');
       }
