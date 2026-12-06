@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Review in CI — Seminar F3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Keys: ← → / Space / PageUp PageDown to move · N speaker notes · F fullscreen · Print = one slide per page */
+  :root {
+    --paper: #F4EFE6; --paper-2: #EAE2D4; --ink: #1F1D1A; --ink-soft: #57524A;
+    --clay: #C8643F; --clay-soft: #E9B79F; --night: #24211E; --night-text: #F4EFE6;
+    --night-soft: #C9C0B2; --night-card: #33302B; --good: #9FD3A8;
+    --serif: 'Source Serif 4', Georgia, serif; --sans: 'Inter', Arial, sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #12110F; overflow: hidden; }
+  body { font-family: var(--sans); color: var(--ink); }
+
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+  .slide {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; padding: 128px 128px 160px;
+    background: var(--paper); display: flex; flex-direction: column; gap: 40px;
+    opacity: 0; visibility: hidden; transition: opacity 300ms ease;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide.alt { background: var(--paper-2); }
+  .slide.dark { background: var(--night); color: var(--night-text); }
+  .slide.statement { background: var(--clay); justify-content: center; }
+
+  .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--clay); }
+  .dark .eyebrow { color: var(--clay-soft); }
+  .statement .eyebrow { color: var(--ink); }
+  h1 { font-family: var(--serif); font-size: 112px; font-weight: 500; line-height: 1.05; }
+  h2 { font-family: var(--serif); font-size: 72px; font-weight: 500; line-height: 1.1; }
+  h3 { font-size: 32px; font-weight: 600; line-height: 1.3; }
+  .lead { font-family: var(--serif); font-size: 44px; line-height: 1.35; color: var(--ink-soft); }
+  .body { font-size: 32px; line-height: 1.45; color: var(--ink-soft); }
+  .small { font-size: 24px; line-height: 1.45; color: var(--ink-soft); }
+  .dark .lead, .dark .body, .dark .small { color: var(--night-soft); }
+  .statement .lead { color: var(--ink); }
+  b.hl { color: var(--clay); font-weight: 600; }
+  .dark b.hl { color: var(--clay-soft); }
+
+  .foot { position: absolute; left: 128px; right: 128px; bottom: 64px; display: flex; justify-content: space-between; font-size: 24px; color: var(--ink-soft); }
+  .dark .foot { color: var(--night-soft); }
+  .statement .foot { color: var(--ink); }
+
+  .row { display: flex; gap: 40px; }
+  .grow { flex: 1; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .card { background: var(--paper-2); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .alt .card { background: var(--paper); }
+  .dark .card { background: var(--night-card); }
+  .card.hot { background: var(--clay); }
+  .card.hot h3, .card.hot .body, .card.hot .small, .card.hot .unit { color: var(--ink); }
+  .num { font-family: var(--serif); font-size: 120px; font-weight: 600; line-height: 1; color: var(--clay); }
+  .num.mid { font-size: 88px; }
+  .dark .num { color: var(--clay-soft); }
+  .card.hot .num { color: var(--ink); }
+  .unit { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); }
+  .dark .unit { color: var(--night-soft); }
+  .todo { background: rgba(200,100,63,.14); border: 2px dashed var(--clay); border-radius: 12px; padding: 0 12px; }
+
+  .code { font-family: var(--mono); font-size: 26px; line-height: 1.6; background: var(--night); color: var(--night-text); border-radius: 20px; padding: 36px 44px; white-space: pre; }
+  .dark .code { background: #161412; }
+  .code .dim { color: var(--night-soft); } .code .ok { color: var(--good); } .code .bad { color: var(--clay-soft); }
+
+  .pill { display: inline-block; align-self: flex-start; font-size: 24px; font-weight: 600; padding: 8px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+  .pill.clay { background: var(--clay); color: var(--ink); }
+
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .step { flex: 1; background: var(--paper-2); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .alt .step { background: var(--paper); }
+  .step .k { font-family: var(--mono); font-size: 24px; font-weight: 600; color: var(--clay); }
+  .arrow { width: 64px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--clay); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 28px; }
+  th { text-align: left; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); padding: 16px 20px; border-bottom: 2px solid var(--ink); }
+  td { padding: 18px 20px; border-bottom: 1px solid #CFC5B4; color: var(--ink); }
+  td.n { font-family: var(--mono); text-align: right; }
+  th.n { text-align: right; }
+
+  .bar { height: 28px; border-radius: 14px; background: #DCD2C1; position: relative; overflow: hidden; }
+  .bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--clay); border-radius: 14px; }
+
+  .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(18,17,15,.94); color: #F4EFE6; font: 18px/1.5 var(--sans); padding: 16px 24px; z-index: 10; }
+  body.show-notes .notes { display: block; }
+  .counter { position: fixed; right: 16px; top: 12px; font: 14px var(--sans); color: #8D8579; z-index: 5; }
+  aside { display: none; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .slide.active .in { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+  @media (prefers-reduced-motion: reduce) { .slide.active .in { animation: none; } .slide { transition: none; } }
+
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { position: relative; opacity: 1; visibility: visible; page-break-after: always; break-after: page; }
+    .slide .in { animation: none !important; }
+    .notes, .counter { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="counter" id="counter"></div>
+<div id="stage">
+
+<!-- 1 · Cover -->
+<section class="slide dark" style="justify-content:space-between">
+  <p class="eyebrow">Seminar F3 · Agent code review in CI</p>
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <h1 class="in" style="max-width:1500px">Does an LLM reviewer catch the bugs our tests miss?</h1>
+    <p class="lead in" style="--i:1;max-width:1300px">We seeded 20 bugs into a small web app and measured what an AI review step adds to a CI gate that already runs tests.</p>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <p class="small">CSC13114 Advanced Web Application Development · 23KTPM1<br>23127178 · 23127334 · 23127344</p>
+    <p class="small">github.com/DuyITLOR/agent-review-ci</p>
+  </div>
+  <aside>[A · ~20s] Em chào thầy và các bạn. Nhóm em gồm Duy, [B] và [C], làm topic F3: Agent code review in CI.</aside>
+</section>
+
+<!-- 2 · Question -->
+<section class="slide">
+  <p class="eyebrow">The question</p>
+  <h2 style="max-width:1600px">When an LLM reviewer joins a CI gate that already runs lint, unit and contract tests…</h2>
+  <div class="cards">
+    <div class="card in" style="--i:1"><p class="unit">Catch</p><h3>How many seeded bugs that the tests miss does it block?</h3><p class="body">in % of 10</p></div>
+    <div class="card in" style="--i:2"><p class="unit">False alarm</p><h3>How many clean PRs does it wrongly block?</h3><p class="body">in % of 10</p></div>
+    <div class="card in" style="--i:3"><p class="unit">Cost</p><h3>What does it add to every PR?</h3><p class="body">seconds and USD</p></div>
+  </div>
+  <div class="foot"><span>Seminar F3 · Agent code review in CI</span><span>2</span></div>
+  <aside>[A · ~30s] Câu hỏi của nhóm: CI đã có lint và test, thì gắn thêm AI review có đáng không? Đo ba thứ: % bug test bỏ sót mà AI chặn, % PR sạch bị chặn nhầm, và giây + tiền mỗi PR. Baseline là cùng CI nhưng không có AI.</aside>
+</section>
+
+<!-- 3 · The gap -->
+<section class="slide alt">
+  <p class="eyebrow">Why ask</p>
+  <h2>Tests only check what someone wrote a test for.</h2>
+  <div class="cards2" style="flex:1">
+    <div class="card in" style="--i:1">
+      <h3>The contract says</h3>
+      <p class="body">“A student of <b class="hl">another</b> class gets the same 404 as a missing lab.”</p>
+      <p class="body">“The review queue is for <b class="hl">staff</b> only.”</p>
+      <p class="body">“Bad input is a <b class="hl">4xx</b>, never a crash.”</p>
+    </div>
+    <div class="card in" style="--i:2">
+      <h3>The tests check</h3>
+      <p class="body">A student of <b class="hl">this</b> class gets 403. ✓</p>
+      <p class="body">Nothing about the queue. —</p>
+      <p class="body">Nothing about bad input. —</p>
+      <p class="small" style="margin-top:auto">A PR can break the first column and still go green. Can a reviewer that reads the diff and the contract close that gap?</p>
+    </div>
+  </div>
+  <div class="foot"><span>Contract: app/docs/contract/publish.md</span><span>3</span></div>
+  <aside>[A · ~30s] Test chỉ kiểm tra những gì người viết test nghĩ tới. Ví dụ b14: PR lỡ cho sinh viên xem danh sách bài cần chấm — không test nào kiểm, CI vẫn xanh.</aside>
+</section>
+
+<!-- 4 · Setup -->
+<section class="slide">
+  <p class="eyebrow">Method · one change</p>
+  <h2>Baseline and change differ in exactly one step.</h2>
+  <div class="cards2">
+    <div class="card in" style="--i:1">
+      <span class="pill">Baseline</span>
+      <h3>npm run check</h3>
+      <p class="body">ESLint · Prettier · 5 unit tests · 9 contract tests</p>
+    </div>
+    <div class="card hot in" style="--i:2">
+      <span class="pill">Change</span>
+      <h3>npm run check + one reviewer call</h3>
+      <p class="body">Diff + contract in, JSON verdict out. Blocks only on 7 listed bug classes; uncertain means pass.</p>
+    </div>
+  </div>
+  <div class="card in" style="--i:3">
+    <h3>Held fixed</h3>
+    <p class="body">Same clean app · same 30 PRs · same prompt · model <b class="hl">gemini-3.5-flash-lite</b> · temperature 0 · same machine (Apple M2 Pro · macOS 26.1 · Node 22.23.1)</p>
+  </div>
+  <div class="foot"><span>App: course session-7 starter, made clean (strict tests, code meets its contract)</span><span>4</span></div>
+  <aside>[A · ~40s] Hai phiên bản chỉ khác đúng một bước: thêm một lần gọi model, đưa diff + contract, nhận JSON. Giữ cố định app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.</aside>
+</section>
+
+<!-- 5 · Corpus -->
+<section class="slide alt">
+  <p class="eyebrow">Method · the corpus</p>
+  <h2>30 fake pull requests against a clean app.</h2>
+  <div class="cards">
+    <div class="card in" style="--i:1"><p class="num">10</p><p class="unit">Bugs the tests catch</p><p class="body">403 vs 404, admin locked out, write before the access check, wrong error format, repeat publish moves the time…</p></div>
+    <div class="card hot in" style="--i:2"><p class="num">10</p><p class="unit">Bugs the tests miss</p><p class="body">SQL injection via the token, students read the queue, anyone can review, admin skips the 409…</p></div>
+    <div class="card in" style="--i:3"><p class="num">10</p><p class="unit">Clean changes</p><p class="body">Renames, refactors, comments, an extracted helper: behaviour unchanged.</p></div>
+  </div>
+  <p class="body in" style="--i:4">Every missed bug has a <b class="hl">probe</b>: it passes on the clean app and fails on the patched one. <span class="small">→ npm run verify-corpus</span></p>
+  <div class="foot"><span>corpus/build-corpus.mjs · corpus/probes.mjs</span><span>5</span></div>
+  <aside>[A · ~30s] 30 PR giả: 10 bug test bắt được, 10 bug test bỏ sót (mỗi bug có probe chứng minh), 10 PR sạch. Giờ mời [B].</aside>
+</section>
+
+<!-- 6 · Scoring -->
+<section class="slide">
+  <p class="eyebrow">Method · how a run works</p>
+  <h2>Every PR, every run: tests first, then the reviewer.</h2>
+  <div class="flow in" style="--i:1">
+    <div class="step"><p class="k">1 · apply</p><h3>Patch the clean app</h3><p class="small">fresh temp copy</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><p class="k">2 · baseline</p><h3>npm run check</h3><p class="small">red or green</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><p class="k">3 · change</p><h3>Reviewer reads diff + contract</h3><p class="small">block or pass, with quoted lines</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><p class="k">4 · score</p><h3>Logged to results/</h3><p class="small">×30 PRs ×5 runs</p></div>
+  </div>
+  <div class="cards in" style="--i:2">
+    <div class="card"><h3>Caught</h3><p class="body">Blocks <b class="hl">and</b> quotes a line the patch changed.</p></div>
+    <div class="card"><h3>False alarm</h3><p class="body">Blocks a clean PR.</p></div>
+    <div class="card"><h3>Invented</h3><p class="body">Quotes a line that is not in the diff.</p></div>
+  </div>
+  <div class="foot"><span>scripts/measure.js · scripts/score.js</span><span>6</span></div>
+  <aside>[B · ~35s] Chấm hoàn toàn bằng code: bắt được = chặn VÀ trích đúng dòng PR sửa. Chặn PR sạch là báo nhầm. Trích dòng không có trong diff là bịa.</aside>
+</section>
+
+<!-- 7 · The measurement running -->
+<section class="slide dark">
+  <p class="eyebrow">The measurement, running</p>
+  <h2>One command. Five runs. Every reply recorded.</h2>
+  <div class="code in" style="--i:1"><span class="dim">$</span> npm run measure
+<span class="dim">run 1</span> b01   bug   tests:<span class="bad">red  </span> agent:<span class="ok">caught</span>
+<span class="dim">run 1</span> b12   bug   tests:<span class="ok">green</span> agent:<span class="ok">caught</span>
+<span class="dim">run 1</span> b14   bug   tests:<span class="ok">green</span> agent:<span class="bad">missed</span>
+<span class="dim">run 1</span> b20   bug   tests:<span class="ok">green</span> agent:<span class="ok">caught</span>
+<span class="dim">run 1</span> c04   clean tests:<span class="ok">green</span> agent:<span class="ok">ok</span>
+<span class="dim">…  30 PRs × 5 runs → results/summary.md</span>
+
+<span class="dim">$</span> npm run measure -- --replay   <span class="dim"># no key, no cost: re-scores the recorded replies</span></div>
+  <div class="foot"><span>Lines copied from the official run log · results/run-1/</span><span>7</span></div>
+  <aside>[B · ~1:15] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.</aside>
+</section>
+
+<!-- 8 · Headline -->
+<section class="slide statement">
+  <p class="eyebrow">The headline · median of 5 runs</p>
+  <p class="num in" style="font-size:240px;color:var(--ink)">7 / 10</p>
+  <p class="lead in" style="--i:1;max-width:1500px">bugs that our tests missed were blocked by the reviewer, on the right line: the same 7 in every one of the 5 runs, with no clean PR blocked.</p>
+  <div class="foot"><span>results/summary.md · “Agent catches, of bugs the tests miss”</span><span>8</span></div>
+  <aside>[B · ~35s] Con số chính: 7 trên 10 bug test bỏ sót bị AI chặn đúng dòng, cả 5 lần giống hệt nhau, và 0 PR sạch bị chặn nhầm.</aside>
+</section>
+
+<!-- 9 · Breakdown -->
+<section class="slide">
+  <p class="eyebrow">The numbers</p>
+  <h2>What each gate caught.</h2>
+  <table class="in" style="--i:1">
+    <tr><th>Metric</th><th class="n">Median</th><th class="n">Min–max</th></tr>
+    <tr><td>Baseline gate catches (of 20 bugs)</td><td class="n">10 / 20</td><td class="n">10–10</td></tr>
+    <tr><td>Reviewer catches, of the 10 bugs the tests miss</td><td class="n">7 / 10</td><td class="n">7–7</td></tr>
+    <tr><td>Gate with reviewer catches (of 20)</td><td class="n">17 / 20</td><td class="n">17–17</td></tr>
+    <tr><td>False alarms (of 10 clean PRs)</td><td class="n">0 / 10</td><td class="n">0–0</td></tr>
+    <tr><td>Invented findings per run</td><td class="n">0</td><td class="n">0–0</td></tr>
+  </table>
+  <p class="small in" style="--i:2">Never caught (0 of 5 runs): <b>b02</b> any decision accepted → 500 · <b>b14</b> students read the review queue · <b>b16</b> unsure verdicts deduct marks. All three break a rule that is <b class="hl">not in the contract the reviewer reads</b>. Wrongly blocked: none.</p>
+  <div class="foot"><span>Every number appears in results/</span><span>9</span></div>
+  <aside>[B · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16 — đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7. Mời [C].</aside>
+</section>
+
+<!-- 10 · Cost -->
+<section class="slide alt">
+  <p class="eyebrow">The cost</p>
+  <h2>What one PR pays for the extra reader.</h2>
+  <div class="cards">
+    <div class="card in" style="--i:1"><p class="unit">Tests alone</p><p class="num mid">2.3 s</p><p class="body">median per PR</p></div>
+    <div class="card hot in" style="--i:2"><p class="unit">Reviewer adds</p><p class="num mid">+3.7 s</p><p class="body">median per PR</p></div>
+    <div class="card in" style="--i:3"><p class="unit">Money</p><p class="num mid">0.0005</p><p class="body">USD per PR at the Standard price (1,242 in + 62 out tokens). Billed on the free tier: 0</p></div>
+  </div>
+  <p class="body in" style="--i:4">The hidden cost is people: every false alarm is a PR someone must read twice. We measured 0 per 10 clean PRs, in all 5 runs.</p>
+  <div class="foot"><span>Prices from the provider’s pricing page, read 2026-12-06 (SOURCES.md)</span><span>10</span></div>
+  <aside>[C · ~30s] Cái giá: +3,7 giây mỗi PR trên gate 2,3 giây; khoảng 1.242 token vào, 62 ra; 0 đồng free tier, khoảng 0,0005 USD theo giá Standard. 0 báo nhầm nên không tốn công người.</aside>
+</section>
+
+<!-- 11 · CI demo -->
+<section class="slide">
+  <p class="eyebrow">In a real pull request</p>
+  <h2>The same reviewer, as a CI job.</h2>
+  <div class="cards2" style="flex:1;min-height:0;grid-template-columns:1fr 1.15fr">
+    <div class="card in" style="--i:1">
+      <span class="pill">gates · required</span>
+      <p class="body">Tests decide the merge: main is protected, a PR is required and <b>gates</b> must be green.</p>
+      <span class="pill clay">agent-review</span>
+      <p class="body">Posts a review with a comment on each line it quotes, and fails the job when it blocks. An API error never blocks.</p>
+      <p class="small" style="margin-top:auto"><b>PR #4</b>: a “refactor” that is bug b20. Tests green, reviewer blocks on line 34. <b>PR #3</b>: a new feature, blocked on the first commit, passed after the fix.</p>
+    </div>
+    <div class="card in" style="--i:2;padding:16px;min-height:0;overflow:hidden;align-items:center;justify-content:center">
+      <img src="img/pr4-review.png" alt="GitHub pull request #4: agent-review comments HIGH unsafe input on app/src/app.js line 34" style="max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:12px;display:block">
+    </div>
+  </div>
+  <div class="foot"><span>github.com/DuyITLOR/agent-review-ci/pull/4 · .github/workflows/ci.yml</span><span>11</span></div>
+  <aside>[C · ~30s] Trên GitHub: job agent-review comment thẳng lên dòng lỗi. PR #4 (refactor có SQL injection): test xanh, AI chặn ở app.js dòng 34. PR #3: feature unpublish, AI chặn bản đầu, cho qua bản sửa.</aside>
+</section>
+
+<!-- 12 · Recommendation -->
+<section class="slide dark">
+  <p class="eyebrow">Recommendation</p>
+  <h2>Add it as a blocking step, when the rules are written down and the diff shows the change.</h2>
+  <div class="cards2">
+    <div class="card in" style="--i:1">
+      <h3>Use it when</h3>
+      <p class="body">The contract states rules no test covers. PRs are small. Access checks, error formats and SQL change often. Here: 10/20 → 17/20 bugs blocked, 0 false alarms, under 4 s per PR.</p>
+    </div>
+    <div class="card in" style="--i:2">
+      <h3>Don’t rely on it when</h3>
+      <p class="body">The rule is not in what it reads: all 3 misses. Write that test instead. Never as a replacement for tests. Large diffs or a vague contract: start in warn mode and count false alarms first.</p>
+    </div>
+  </div>
+  <p class="body in" style="--i:3">Either way: the tests stay the gate. The reviewer only adds to it.</p>
+  <div class="foot"><span>Seminar F3 · Agent code review in CI</span><span>12</span></div>
+  <aside>[C · ~40s] Khuyến nghị: nên gắn để chặn thật khi luật đã được viết ra và diff cho thấy thay đổi. Không trông cậy khi luật nằm ngoài những gì nó đọc — viết test. Không thay test. Diff lớn: chạy warn mode trước.</aside>
+</section>
+
+<!-- 13 · Limits -->
+<section class="slide alt">
+  <p class="eyebrow">Limits</p>
+  <h2>What would change the result.</h2>
+  <div class="cards2">
+    <div class="card in" style="--i:1"><h3>Our corpus</h3><p class="body">One small app; 20 bugs we wrote ourselves. Real bugs are messier and spread over more files.</p></div>
+    <div class="card in" style="--i:2"><h3>What the reviewer sees</h3><p class="body">Only the diff and the contract, not the rest of the code.</p></div>
+    <div class="card in" style="--i:3"><h3>The prompt</h3><p class="body">It lists the bug classes our corpus draws from; a generic prompt may catch less.</p></div>
+    <div class="card in" style="--i:4"><h3>One model, one prompt</h3><p class="body">Another model or tool may trade recall for precision. We tested one: gemini-3.5-flash-lite.</p></div>
+  </div>
+  <div class="foot"><span>REPORT.md · Limits</span><span>13</span></div>
+  <aside>[C · ~30s] Giới hạn: bộ bug tự viết, app nhỏ, prompt liệt kê đúng 7 loại lỗi, một model. Diff lớn, contract mơ hồ hay model khác có thể ra kết quả khác.</aside>
+</section>
+
+<!-- 14 · Re-run -->
+<section class="slide dark" style="justify-content:space-between">
+  <p class="eyebrow">Re-run it yourself</p>
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <h2>From a fresh clone to our numbers, without a key.</h2>
+    <div class="code in" style="--i:1">git clone https://github.com/DuyITLOR/agent-review-ci.git
+cd agent-review-ci
+npm run setup
+npm run verify-corpus
+npm run measure -- --replay</div>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <p class="lead">Thank you. Questions?</p>
+    <p class="small">23127178 · 23127334 · 23127344</p>
+  </div>
+  <aside>[C · ~25s] Ai cũng chạy lại được: clone, npm run setup, npm run measure -- --replay — không cần key. Kết luận: AI review bắt phần lớn bug test bỏ sót, gần như miễn phí, nhưng chỉ bắt được những gì nó được đọc. Cảm ơn thầy và các bạn.</aside>
+</section>
+
+</div>
+<div class="notes" id="notes"></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const notes = document.getElementById('notes');
+  const counter = document.getElementById('counter');
+  let i = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('active', k === i));
+    const a = slides[i].querySelector('aside');
+    notes.textContent = a ? a.textContent : '';
+    counter.textContent = `${i + 1} / ${slides.length}`;
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+    else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  addEventListener('click', (e) => { if (e.clientX > innerWidth / 2) show(i + 1); else show(i - 1); });
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => {
+    const n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+    if (n !== i) show(n);
+  });
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
