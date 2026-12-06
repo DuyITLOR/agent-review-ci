@@ -81,7 +81,7 @@ export function createApp(db) {
       if (!lab.published_at) {
         const pending = q.byLab
           .all(lab.id)
-          .filter((s) => needsReview(s.verdict) && !s.decision).length;
+          .filter((s) => s.verdict === 'violation' && !s.decision).length;
         if (pending > 0) {
           return problem(res, 409, 'reviews-pending', 'Reviews are pending', { pending });
         }
