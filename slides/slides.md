@@ -280,7 +280,7 @@ title: The measurement
 Lines copied from the official run log (`results/run-1/`). Every raw model reply is in `results/raw/`.
 
 <!--
-[B · ~50s] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
+[B · ~45s] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
 -->
 
 ---
@@ -394,7 +394,7 @@ Posts a review with a comment on each line it quotes, and fails the job when it 
 <img src="/img/pr4-review.png" class="rounded-lg shadow max-h-88 mx-auto" alt="PR #4: agent-review comments HIGH unsafe input on app/src/app.js line 34" />
 
 <!--
-[C · ~30s] Trên GitHub: job agent-review comment thẳng lên dòng lỗi. PR #4 (refactor có SQL injection): test xanh, AI chặn ở app.js dòng 34. PR #3: feature unpublish, AI chặn bản đầu, cho qua bản sửa.
+[C · ~40s] Chuyển sang quay màn hình GitHub: danh sách 30 PR demo → PR #24 (Checks: gates xanh, agent-review đỏ; Files changed: comment dòng 34) → PR #18 (AI bỏ sót b14) → PR #25 (PR sạch, cả hai xanh).
 -->
 
 ---
