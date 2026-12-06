@@ -36,3 +36,20 @@ test('a lab that is not published is 409', async () => {
 test('no token is 401', async () => {
   assert.equal((await unpublish(null, 2)).status, 401);
 });
+
+test('a student of the class is 403 and unpublishes nothing', async () => {
+  assert.equal((await publish('ta_b', 2)).status, 200);
+  const before = app.publishedAt(2);
+  assert.equal((await unpublish('stu3', 2)).status, 403);
+  assert.equal(app.publishedAt(2), before);
+});
+
+test('a TA of another class gets the same 404 as a missing lab, and unpublishes nothing', async () => {
+  assert.equal((await publish('ta_b', 2)).status, 200);
+  const before = app.publishedAt(2);
+  const r = await unpublish('ta_a', 2);
+  const missing = await unpublish('ta_a', 99);
+  assert.equal(r.status, 404);
+  assert.deepEqual(r.body, missing.body);
+  assert.equal(app.publishedAt(2), before);
+});
