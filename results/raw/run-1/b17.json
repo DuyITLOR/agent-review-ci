@@ -1,0 +1,15 @@
+{
+  "patch": "b17",
+  "run": 1,
+  "recordedAt": "2026-12-06T14:21:06.623Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/http.js\", \"quote\": \"res.end(JSON.stringify({ type: PROBLEM_BASE + slug, status, ...extra }));\", \"rule\": \"5. Error format broken\", \"reason\": \"The title property is removed from problem details responses, violating the contract that every error has type, title, and status.\"}]}",
+  "usage": {
+    "inTok": 1203,
+    "outTok": 83,
+    "usd": 0,
+    "ms": 4158
+  }
+}

@@ -25,7 +25,7 @@ jobs:
   # The change under study: an LLM reads the PR diff and the contract, and may block.
   # Configure in Settings -> Secrets and variables -> Actions:
   #   variables: REVIEWER_PROVIDER, REVIEWER_MODEL, REVIEWER_BASE_URL (openai-compatible only)
-  #   secret:    ANTHROPIC_API_KEY or REVIEWER_API_KEY (GitHub Models uses GITHUB_TOKEN)
+  #   secret:    ANTHROPIC_API_KEY or REVIEWER_API_KEY (e.g. a Gemini API key)
   agent-review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

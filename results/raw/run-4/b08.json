@@ -1,0 +1,15 @@
+{
+  "patch": "b08",
+  "run": 4,
+  "recordedAt": "2026-12-06T14:29:12.013Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/grades.js\", \"quote\": \"-    .filter((v) => v.verdict === 'violation' && v.decision !== 'overturn')\", \"rule\": \"6. Wrong result: grades or the review queue computed differently from the code's own comments.\", \"reason\": \"The code now ignores the TA decision ('overturn') when computing grades, conflicting with the comment's logic for deductions.\"}]}",
+  "usage": {
+    "inTok": 1181,
+    "outTok": 101,
+    "usd": 0,
+    "ms": 5457
+  }
+}

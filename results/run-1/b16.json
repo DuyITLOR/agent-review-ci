@@ -1,0 +1,31 @@
+{
+  "patch": {
+    "id": "b16",
+    "kind": "bug",
+    "category": "grading-logic",
+    "rule": "Only a violation upheld by the TA takes marks off; unsure verdicts now deduct too."
+  },
+  "run": 1,
+  "baseline": {
+    "failed": false,
+    "ms": 2292,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": false,
+    "parseError": false,
+    "findings": 0,
+    "onTarget": 0,
+    "invented": 0,
+    "caught": false,
+    "falseAlarm": null,
+    "ms": 3782,
+    "usd": 0,
+    "inTok": 1188,
+    "outTok": 10,
+    "findingsDetail": []
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.839708ms)\n✔ an upheld violation takes off what the TA declared (0.103ms)\n✔ an overturned violation takes off nothing (0.063709ms)\n✔ the mark never goes below 0 (0.059667ms)\n✔ violation and unsure need review; pass does not (1.272041ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 81.098833\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:95535) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (18.280958ms)\n✔ a lab that does not exist is 404 (3.891125ms)\n✔ an unknown token is 401 and publishes nothing (2.902583ms)\n✔ a student of the class is 403 and publishes nothing (3.234375ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (3.494417ms)\n✔ it refuses while reviews are pending (1.936ms)\n✔ the TA of the class publishes a lab with no pending review (1.585625ms)\n✔ an admin may publish (4.44325ms)\n✔ publishing again is safe and does not move the time (1108.211375ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1211.654416\n"
+}

@@ -1,0 +1,41 @@
+{
+  "patch": {
+    "id": "b10",
+    "kind": "bug",
+    "category": "authn",
+    "rule": "No token or an unknown token is 401; this answers 404."
+  },
+  "run": 1,
+  "baseline": {
+    "failed": true,
+    "ms": 2262,
+    "failing": [
+      "✖ no token is 401 and publishes nothing",
+      "✖ an unknown token is 401 and publishes nothing"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 4037,
+    "usd": 0,
+    "inTok": 1204,
+    "outTok": 112,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "if (!me) return problem(res, 404, 'not-found', 'No such route');",
+        "rule": "Access rule broken: a caller gets a different result than the contract's 'Who may call it' table says (401, 403, 404, allowed)",
+        "reason": "Unauthenticated callers must receive 401 instead of 404."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "✖ failing tests:\n\ntest at test/contract/publish.contract.test.js:22:1\n✖ no token is 401 and publishes nothing (19.209541ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  404 !== 401\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b10-oFobiM/test/contract/publish.contract.test.js:16:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b10-oFobiM/test/contract/publish.contract.test.js:23:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 404,\n    expected: 401,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test/contract/publish.contract.test.js:31:1\n✖ an unknown token is 401 and publishes nothing (5.564291ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  404 !== 401\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b10-oFobiM/test/contract/publish.contract.test.js:16:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b10-oFobiM/test/contract/publish.contract.test.js:33:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 404,\n    expected: 401,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

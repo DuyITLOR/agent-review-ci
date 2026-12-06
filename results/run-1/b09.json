@@ -1,0 +1,40 @@
+{
+  "patch": {
+    "id": "b09",
+    "kind": "bug",
+    "category": "grading-logic",
+    "rule": "Every unsure verdict must go to the TA; needsReview drops unsure."
+  },
+  "run": 1,
+  "baseline": {
+    "failed": true,
+    "ms": 853,
+    "failing": [
+      "✖ violation and unsure need review; pass does not"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 5612,
+    "usd": 0,
+    "inTok": 1137,
+    "outTok": 97,
+    "findingsDetail": [
+      {
+        "file": "src/grades.js",
+        "quote": "  return verdict === 'violation';",
+        "rule": "Wrong result: grades or the review queue computed differently from the code's own comments., matching contract's rules on pending reviews",
+        "reason": "The function now only checks for 'violation' and ignores 'unsure', which changes the review queue and pending count contrary to the comment and contract."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.441166ms)\n✔ an upheld violation takes off what the TA declared (0.06275ms)\n✔ an overturned violation takes off nothing (0.051042ms)\n✔ the mark never goes below 0 (0.050791ms)\n✖ violation and unsure need review; pass does not (0.832792ms)\nℹ tests 5\nℹ suites 0\nℹ pass 4\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 44.960583\n\n✖ failing tests:\n\ntest at test/unit/grades.test.js:25:1\n✖ violation and unsure need review; pass does not (0.832792ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b09-UEbX5Z/test/unit/grades.test.js:27:10)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

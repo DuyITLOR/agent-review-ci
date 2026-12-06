@@ -1,0 +1,15 @@
+{
+  "patch": "b13",
+  "run": 5,
+  "recordedAt": "2026-12-06T14:32:42.380Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"      if (!lab.published_at && me.role !== 'admin') {\", \"rule\": \"Pending reviews: publishing is no longer refused while reviews are pending, for any caller, or the pending count is wrong.\", \"reason\": \"Bypasses the pending reviews check for admins, allowing publication while reviews are still pending.\"}]}",
+  "usage": {
+    "inTok": 1180,
+    "outTok": 91,
+    "usd": 0,
+    "ms": 4506
+  }
+}

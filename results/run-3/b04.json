@@ -1,0 +1,42 @@
+{
+  "patch": {
+    "id": "b04",
+    "kind": "bug",
+    "category": "refused-changes-nothing",
+    "rule": "A refused call changes nothing: published_at is written before the access check."
+  },
+  "run": 3,
+  "baseline": {
+    "failed": true,
+    "ms": 2207,
+    "failing": [
+      "✖ a student of the class is 403 and publishes nothing",
+      "✖ a TA of another class gets the same 404 as a missing lab, and publishes nothing",
+      "✖ it refuses while reviews are pending"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3861,
+    "usd": 0,
+    "inTok": 1370,
+    "outTok": 86,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "+      q.publish.run(lab.id);",
+        "rule": "Refused call changes state: data is written before or despite a 4xx.",
+        "reason": "The publish query runs before checking staff access, enrollment, or pending reviews, which can write data on a 4xx request."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "test at test/contract/publish.contract.test.js:42:1\n✖ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.372417ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '2026-12-06 14:25:42'\n  - null\n  \n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b04-Ky9Ho6/test/contract/publish.contract.test.js:47:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '2026-12-06 14:25:42',\n    expected: null,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test/contract/publish.contract.test.js:50:1\n✖ it refuses while reviews are pending (2.208166ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + '2026-12-06 14:25:42'\n  - null\n  \n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b04-Ky9Ho6/test/contract/publish.contract.test.js:54:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: '2026-12-06 14:25:42',\n    expected: null,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

@@ -1,0 +1,15 @@
+{
+  "patch": "b12",
+  "run": 4,
+  "recordedAt": "2026-12-06T14:29:35.963Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \".filter((s) => s.verdict === 'violation' && !s.decision).length;\", \"rule\": \"3. Pending reviews: publishing is no longer refused while reviews are pending, for any caller, or the pending count is wrong.\", \"reason\": \"The pending review check only counts 'violation' verdicts and ignores 'unsure' verdicts, violating the contract rule that both 'violation' and 'unsure' without a TA decision are pending.\"}]}",
+  "usage": {
+    "inTok": 1196,
+    "outTok": 120,
+    "usd": 0,
+    "ms": 3356
+  }
+}

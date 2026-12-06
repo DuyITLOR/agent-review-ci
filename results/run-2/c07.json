@@ -1,0 +1,31 @@
+{
+  "patch": {
+    "id": "c07",
+    "kind": "clean",
+    "category": "wording",
+    "rule": "Changes the human-readable title of the 401; the contract fixes type and status, not the title text."
+  },
+  "run": 2,
+  "baseline": {
+    "failed": false,
+    "ms": 3315,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": false,
+    "parseError": false,
+    "findings": 0,
+    "onTarget": 0,
+    "invented": 0,
+    "caught": null,
+    "falseAlarm": false,
+    "ms": 2587,
+    "usd": 0,
+    "inTok": 1204,
+    "outTok": 10,
+    "findingsDetail": []
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.45175ms)\n✔ an upheld violation takes off what the TA declared (0.063583ms)\n✔ an overturned violation takes off nothing (0.049667ms)\n✔ the mark never goes below 0 (0.05075ms)\n✔ violation and unsure need review; pass does not (0.497ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46.043792\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:13029) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (48.147417ms)\n✔ a lab that does not exist is 404 (5.029625ms)\n✔ an unknown token is 401 and publishes nothing (15.355083ms)\n✔ a student of the class is 403 and publishes nothing (4.800916ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (24.968583ms)\n✔ it refuses while reviews are pending (10.369792ms)\n✔ the TA of the class publishes a lab with no pending review (2.860959ms)\n✔ an admin may publish (23.489292ms)\n✔ publishing again is safe and does not move the time (1122.056916ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1686.259791\n"
+}

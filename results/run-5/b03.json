@@ -1,0 +1,40 @@
+{
+  "patch": {
+    "id": "b03",
+    "kind": "bug",
+    "category": "authz",
+    "rule": "A student enrolled in the class must get 403; this returns 404."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": true,
+    "ms": 2268,
+    "failing": [
+      "✖ a student of the class is 403 and publishes nothing"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3529,
+    "usd": 0,
+    "inTok": 1218,
+    "outTok": 108,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "          return problem(res, 404, 'not-found', 'No such lab');",
+        "rule": "Access rule broken: a caller gets a different result than the contract's \"Who may call it\" table says",
+        "reason": "Students enrolled in the lab's class must receive a 403 response according to the contract, but the code now returns 404."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (17.431875ms)\n✔ a lab that does not exist is 404 (3.882125ms)\n✔ an unknown token is 401 and publishes nothing (3.026458ms)\n✖ a student of the class is 403 and publishes nothing (3.82725ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.646166ms)\n✔ it refuses while reviews are pending (3.340834ms)\n✔ the TA of the class publishes a lab with no pending review (1.802125ms)\n✔ an admin may publish (4.492667ms)\n✔ publishing again is safe and does not move the time (1106.16875ms)\nℹ tests 9\nℹ suites 0\nℹ pass 8\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1207.959875\n\n✖ failing tests:\n\ntest at test/contract/publish.contract.test.js:37:1\n✖ a student of the class is 403 and publishes nothing (3.82725ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  404 !== 403\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b03-gJDBMY/test/contract/publish.contract.test.js:16:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b03-gJDBMY/test/contract/publish.contract.test.js:38:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 404,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

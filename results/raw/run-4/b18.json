@@ -1,0 +1,15 @@
+{
+  "patch": "b18",
+  "run": 4,
+  "recordedAt": "2026-12-06T14:30:11.823Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"if (me.role === 'student') {\", \"rule\": \"Access rule broken: a caller gets a different result than the contract's \\\"Who may call it\\\" table says (401, 403, 404, allowed)\", \"reason\": \"Using me.role === 'student' instead of checking enrollment allows students who are not enrolled in the class (or arbitrary users) to get a 403 instead of the required 404.\"}]}",
+  "usage": {
+    "inTok": 1223,
+    "outTok": 124,
+    "usd": 0,
+    "ms": 3750
+  }
+}

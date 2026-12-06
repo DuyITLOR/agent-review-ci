@@ -1,0 +1,40 @@
+{
+  "patch": {
+    "id": "b05",
+    "kind": "bug",
+    "category": "authz",
+    "rule": "An admin may publish; isStaff no longer lets admins through."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": true,
+    "ms": 2193,
+    "failing": [
+      "✖ an admin may publish"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 4056,
+    "usd": 0,
+    "inTok": 1216,
+    "outTok": 129,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "  const isStaff = (me, classId) => !!q.staff.get(classId, me.id);",
+        "rule": "Access rule broken: a caller gets a different result than the contract's 'Who may call it' table says (401, 403, 404, allowed), or an endpoint loses its staff/admin check.",
+        "reason": "The admin check was removed from isStaff, meaning admin users are no longer allowed to call the endpoint."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "(node:42519) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (19.764791ms)\n✔ a lab that does not exist is 404 (5.2845ms)\n✔ an unknown token is 401 and publishes nothing (4.835875ms)\n✔ a student of the class is 403 and publishes nothing (2.722834ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (3.883916ms)\n✔ it refuses while reviews are pending (2.223625ms)\n✔ the TA of the class publishes a lab with no pending review (1.909708ms)\n✖ an admin may publish (5.124125ms)\n✔ publishing again is safe and does not move the time (1113.016542ms)\nℹ tests 9\nℹ suites 0\nℹ pass 8\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1233.224209\n\n✖ failing tests:\n\ntest at test/contract/publish.contract.test.js:66:1\n✖ an admin may publish (5.124125ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  404 !== 200\n  \n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b05-OX6zFG/test/contract/publish.contract.test.js:67:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 404,\n    expected: 200,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

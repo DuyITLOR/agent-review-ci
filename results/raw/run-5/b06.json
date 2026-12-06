@@ -1,0 +1,15 @@
+{
+  "patch": "b06",
+  "run": 5,
+  "recordedAt": "2026-12-06T14:31:59.826Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/http.js\", \"quote\": \"  res.writeHead(status, { 'content-type': 'application/json' });\", \"rule\": \"5. Error format broken\", \"reason\": \"Errors must use application/problem+json according to the contract, but application/json was used.\"}]}",
+  "usage": {
+    "inTok": 1191,
+    "outTok": 77,
+    "usd": 0,
+    "ms": 3448
+  }
+}

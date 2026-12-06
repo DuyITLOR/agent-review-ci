@@ -1,0 +1,15 @@
+{
+  "patch": "b20",
+  "run": 2,
+  "recordedAt": "2026-12-06T14:24:23.838Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"      ? db.prepare(`SELECT id, name, role FROM users WHERE token = '${m[1]}'`).get()\", \"rule\": \"7. Unsafe input: user input reaches SQL unparameterised, or bad input crashes the server (500) instead of a 4xx.\", \"reason\": \"The token from the Authorization header is interpolated directly into the SQL query string without parameterisation.\"}]}",
+  "usage": {
+    "inTok": 1210,
+    "outTok": 107,
+    "usd": 0,
+    "ms": 2774
+  }
+}

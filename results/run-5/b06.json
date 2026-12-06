@@ -1,0 +1,45 @@
+{
+  "patch": {
+    "id": "b06",
+    "kind": "bug",
+    "category": "error-format",
+    "rule": "Every error is application/problem+json; errors are sent as application/json."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": true,
+    "ms": 2231,
+    "failing": [
+      "✖ no token is 401 and publishes nothing",
+      "✖ a lab that does not exist is 404",
+      "✖ an unknown token is 401 and publishes nothing",
+      "✖ a student of the class is 403 and publishes nothing",
+      "✖ a TA of another class gets the same 404 as a missing lab, and publishes nothing",
+      "✖ it refuses while reviews are pending"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3448,
+    "usd": 0,
+    "inTok": 1191,
+    "outTok": 77,
+    "findingsDetail": [
+      {
+        "file": "src/http.js",
+        "quote": "  res.writeHead(status, { 'content-type': 'application/json' });",
+        "rule": "5. Error format broken",
+        "reason": "Errors must use application/problem+json according to the contract, but application/json was used."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "  }\n\ntest at test/contract/publish.contract.test.js:42:1\n✖ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.329708ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^application\\/problem\\+json/. Input:\n  \n  'application/json'\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b06-TT0PO5/test/contract/publish.contract.test.js:17:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b06-TT0PO5/test/contract/publish.contract.test.js:45:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'application/json',\n    expected: /^application\\/problem\\+json/,\n    operator: 'match',\n    diff: 'simple'\n  }\n\ntest at test/contract/publish.contract.test.js:50:1\n✖ it refuses while reviews are pending (2.127167ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^application\\/problem\\+json/. Input:\n  \n  'application/json'\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b06-TT0PO5/test/contract/publish.contract.test.js:17:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b06-TT0PO5/test/contract/publish.contract.test.js:52:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'application/json',\n    expected: /^application\\/problem\\+json/,\n    operator: 'match',\n    diff: 'simple'\n  }\n"
+}

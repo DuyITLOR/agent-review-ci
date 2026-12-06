@@ -32,17 +32,23 @@ npm run measure -- --replay   # recompute every number from the recorded replies
 ### Live run (calls a model)
 
 ```bash
-# Claude
-export REVIEWER_PROVIDER=anthropic ANTHROPIC_API_KEY=... REVIEWER_MODEL=<model id from Anthropic docs>
-
-# or any OpenAI-compatible server (GitHub Models, OpenRouter, OpenAI, local Ollama)
-export REVIEWER_PROVIDER=openai-compatible REVIEWER_BASE_URL=<base url> REVIEWER_API_KEY=... REVIEWER_MODEL=<model id>
-
-# prices per million tokens, from the provider's pricing page (0 for a free tier)
-export REVIEWER_USD_PER_MTOK_IN=... REVIEWER_USD_PER_MTOK_OUT=...
-export MAX_USD=2              # the run stops when it has spent more than this
-
+cp .env.example .env          # git-ignored; npm scripts read it
+# fill REVIEWER_API_KEY (Gemini key from https://aistudio.google.com/apikey)
+npm run list-models           # copy the exact model id into REVIEWER_MODEL
 npm run measure               # 5 runs; options: --runs N, --only b01,c01
+```
+
+The official run used `gemini-3.5-flash-lite` on the Gemini API free tier through its
+OpenAI-compatible endpoint (`.env.example`). Any OpenAI-compatible server works (OpenRouter,
+OpenAI, a local Ollama), and so does `REVIEWER_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`.
+GitHub Models was retired on 2026-07-30 and no longer works (`SOURCES.md`).
+`MAX_USD` (default 2) stops a paid run once it has spent more.
+
+### Check the report
+
+```bash
+npm run verify-report         # REPORT.md's results table must equal one generated from results/summary.json
+npm run resummarize           # rebuild results/summary.* from the per-PR records, no model call
 ```
 
 ## Layout
@@ -85,7 +91,7 @@ reviewer in *Settings → Secrets and variables → Actions*:
 | `REVIEWER_MODEL` | variable | the model id, as the provider's docs spell it |
 | `REVIEWER_BASE_URL` | variable | openai-compatible only |
 | `REVIEWER_MODE` | variable | `warn` to comment without failing |
-| `ANTHROPIC_API_KEY` / `REVIEWER_API_KEY` | secret | GitHub Models uses the built-in `GITHUB_TOKEN` |
+| `ANTHROPIC_API_KEY` / `REVIEWER_API_KEY` | secret | the provider's key (e.g. a Gemini API key) |
 
 With no reviewer configured, the job passes and says so (fail-open); so does an API error or a
 reply that is not valid JSON. The test job stays the deterministic gate.

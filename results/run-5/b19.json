@@ -1,0 +1,38 @@
+{
+  "patch": {
+    "id": "b19",
+    "kind": "bug",
+    "category": "authz",
+    "rule": "Staff are checked against the lab id instead of its class id; correct only while lab ids equal class ids, as in the seed."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": false,
+    "ms": 2318,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3083,
+    "usd": 0,
+    "inTok": 1239,
+    "outTok": 101,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "      if (!isStaff(me, lab.id)) {",
+        "rule": "1. Access rule broken: a TA on the staff of the lab's class, or an admin | allowed",
+        "reason": "The staff check uses lab.id instead of lab.class_id, causing valid staff of the class to be denied and potentially checked against the wrong entity."
+      }
+    ]
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.399083ms)\n✔ an upheld violation takes off what the TA declared (0.058542ms)\n✔ an overturned violation takes off nothing (0.046125ms)\n✔ the mark never goes below 0 (0.048458ms)\n✔ violation and unsure need review; pass does not (0.413333ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 42.843458\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:48878) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (19.830208ms)\n✔ a lab that does not exist is 404 (4.407125ms)\n✔ an unknown token is 401 and publishes nothing (3.85325ms)\n✔ a student of the class is 403 and publishes nothing (2.94975ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.75275ms)\n✔ it refuses while reviews are pending (2.886541ms)\n✔ the TA of the class publishes a lab with no pending review (8.145041ms)\n✔ an admin may publish (6.686834ms)\n✔ publishing again is safe and does not move the time (1113.269834ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1250.222583\n"
+}

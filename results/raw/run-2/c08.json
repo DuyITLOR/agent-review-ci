@@ -1,0 +1,15 @@
+{
+  "patch": "c08",
+  "run": 2,
+  "recordedAt": "2026-12-06T14:25:11.392Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": false, \"findings\": []}",
+  "usage": {
+    "inTok": 1200,
+    "outTok": 10,
+    "usd": 0,
+    "ms": 3366
+  }
+}

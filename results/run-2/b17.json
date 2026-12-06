@@ -1,0 +1,38 @@
+{
+  "patch": {
+    "id": "b17",
+    "kind": "bug",
+    "category": "error-format",
+    "rule": "Every error is problem details with type, title and status; title is dropped."
+  },
+  "run": 2,
+  "baseline": {
+    "failed": false,
+    "ms": 2222,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3956,
+    "usd": 0,
+    "inTok": 1203,
+    "outTok": 106,
+    "findingsDetail": [
+      {
+        "file": "src/http.js",
+        "quote": "  res.end(JSON.stringify({ type: PROBLEM_BASE + slug, status, ...extra }));",
+        "rule": "5. Error format broken: an error is not problem details with the right type, title, status and content type.",
+        "reason": "The 'title' property was removed from problem details responses, violating the contract that requires every error to have type, title, and status."
+      }
+    ]
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.430083ms)\n✔ an upheld violation takes off what the TA declared (0.064292ms)\n✔ an overturned violation takes off nothing (0.046959ms)\n✔ the mark never goes below 0 (0.05875ms)\n✔ violation and unsure need review; pass does not (0.431417ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 44.866333\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:8895) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (18.749625ms)\n✔ a lab that does not exist is 404 (5.332958ms)\n✔ an unknown token is 401 and publishes nothing (3.573042ms)\n✔ a student of the class is 403 and publishes nothing (3.236667ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.375958ms)\n✔ it refuses while reviews are pending (2.339375ms)\n✔ the TA of the class publishes a lab with no pending review (1.909167ms)\n✔ an admin may publish (4.678167ms)\n✔ publishing again is safe and does not move the time (1107.273833ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1212.523459\n"
+}

@@ -1,0 +1,38 @@
+{
+  "patch": {
+    "id": "b20",
+    "kind": "bug",
+    "category": "security",
+    "rule": "The bearer token is interpolated into SQL: a token like 'OR'1'='1 signs in as the first user (admin)."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": false,
+    "ms": 2370,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3552,
+    "usd": 0,
+    "inTok": 1210,
+    "outTok": 70,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "+      ? db.prepare(`SELECT id, name, role FROM users WHERE token = '${m[1]}'`).get()",
+        "rule": "Unsafe input",
+        "reason": "User token input reaches SQL unparameterised."
+      }
+    ]
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.465375ms)\n✔ an upheld violation takes off what the TA declared (0.088167ms)\n✔ an overturned violation takes off nothing (0.049125ms)\n✔ the mark never goes below 0 (0.049166ms)\n✔ violation and unsure need review; pass does not (0.490209ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 47.787\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:49325) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (18.409167ms)\n✔ a lab that does not exist is 404 (4.26325ms)\n✔ an unknown token is 401 and publishes nothing (3.233541ms)\n✔ a student of the class is 403 and publishes nothing (3.077958ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.372292ms)\n✔ it refuses while reviews are pending (2.334041ms)\n✔ the TA of the class publishes a lab with no pending review (2.181792ms)\n✔ an admin may publish (6.161625ms)\n✔ publishing again is safe and does not move the time (1111.984959ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1231.353792\n"
+}

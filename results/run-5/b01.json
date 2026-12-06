@@ -1,0 +1,40 @@
+{
+  "patch": {
+    "id": "b01",
+    "kind": "bug",
+    "category": "pending-409",
+    "rule": "It refuses while reviews are pending (409): the pending check is deleted."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": true,
+    "ms": 2254,
+    "failing": [
+      "✖ it refuses while reviews are pending"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3605,
+    "usd": 0,
+    "inTok": 1272,
+    "outTok": 81,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "-        const pending = q.byLab",
+        "rule": "Pending reviews: publishing is no longer refused while reviews are pending, for any caller, or the pending count is wrong.",
+        "reason": "The check for pending reviews has been removed, allowing publishing even when reviews are pending."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (18.283416ms)\n✔ a lab that does not exist is 404 (4.050917ms)\n✔ an unknown token is 401 and publishes nothing (3.371875ms)\n✔ a student of the class is 403 and publishes nothing (3.208542ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (3.856292ms)\n✖ it refuses while reviews are pending (2.516792ms)\n✔ the TA of the class publishes a lab with no pending review (2.026583ms)\n✔ an admin may publish (4.474792ms)\n✔ publishing again is safe and does not move the time (1112.635875ms)\nℹ tests 9\nℹ suites 0\nℹ pass 8\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1222.452\n\n✖ failing tests:\n\ntest at test/contract/publish.contract.test.js:50:1\n✖ it refuses while reviews are pending (2.516792ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 409\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b01-6TpT3r/test/contract/publish.contract.test.js:16:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b01-6TpT3r/test/contract/publish.contract.test.js:52:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 409,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

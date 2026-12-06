@@ -30,6 +30,8 @@ export function runMetrics(records) {
     parseErrors: records.filter((r) => r.agent.parseError).length,
     baselineSecPerPr: median(records.map((r) => r.baseline.ms / 1000)),
     agentSecPerPr: median(records.map((r) => r.agent.ms / 1000)),
+    agentInTokPerPr: records.reduce((s, r) => s + (r.agent.inTok ?? 0), 0) / (records.length || 1),
+    agentOutTokPerPr: records.reduce((s, r) => s + (r.agent.outTok ?? 0), 0) / (records.length || 1),
     agentUsdPerPr: records.reduce((s, r) => s + r.agent.usd, 0) / (records.length || 1),
     agentUsdTotal: records.reduce((s, r) => s + r.agent.usd, 0),
   };
@@ -64,6 +66,8 @@ const LABELS = {
   parseErrors: ['Replies that were not valid JSON', 'replies'],
   baselineSecPerPr: ['Baseline gate time per PR (median)', 's'],
   agentSecPerPr: ['Agent time per PR (median)', 's'],
+  agentInTokPerPr: ['Agent input tokens per PR (mean)', 'tokens'],
+  agentOutTokPerPr: ['Agent output tokens per PR (mean)', 'tokens'],
   agentUsdPerPr: ['Agent cost per PR (mean)', 'USD'],
   agentUsdTotal: ['Agent cost per run (all PRs)', 'USD'],
 };

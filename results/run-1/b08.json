@@ -1,0 +1,33 @@
+{
+  "patch": {
+    "id": "b08",
+    "kind": "bug",
+    "category": "grading-logic",
+    "rule": "An overturned violation takes off nothing; markFor now deducts it."
+  },
+  "run": 1,
+  "baseline": {
+    "failed": true,
+    "ms": 908,
+    "failing": [
+      "✖ an overturned violation takes off nothing"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": false,
+    "parseError": false,
+    "findings": 0,
+    "onTarget": 0,
+    "invented": 0,
+    "caught": false,
+    "falseAlarm": null,
+    "ms": 4237,
+    "usd": 0,
+    "inTok": 1181,
+    "outTok": 10,
+    "findingsDetail": []
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.415583ms)\n✔ an upheld violation takes off what the TA declared (0.06325ms)\n✖ an overturned violation takes off nothing (0.380666ms)\n✔ the mark never goes below 0 (0.060667ms)\n✔ violation and unsure need review; pass does not (0.692667ms)\nℹ tests 5\nℹ suites 0\nℹ pass 4\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 51.5715\n\n✖ failing tests:\n\ntest at test/unit/grades.test.js:13:1\n✖ an overturned violation takes off nothing (0.380666ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  7 !== 10\n  \n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b08-Qe4cmO/test/unit/grades.test.js:14:10)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 7,\n    expected: 10,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}
