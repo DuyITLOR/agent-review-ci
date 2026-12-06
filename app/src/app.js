@@ -83,7 +83,7 @@ export function createApp(db) {
           .all(lab.id)
           .filter((s) => needsReview(s.verdict) && !s.decision).length;
         if (pending > 0) {
-          return problem(res, 409, 'reviews-pending', 'Reviews are pending', { pending });
+          return problem(res, 409, 'pending-reviews', 'Reviews are pending', { pending });
         }
       }
       // The WHERE clause keeps a second click from moving the time.
