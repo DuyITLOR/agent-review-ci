@@ -70,15 +70,15 @@ Mỗi PR, mỗi lần chạy: áp patch vào bản copy mới, chạy test, cho 
 
 ### Slide 9 · Kết quả chính (Đạt, 0:20)
 *Trên slide (trang 9/15): “7 / 10”*
-Cảm ơn Duy. Trong 10 bug test bỏ sót, AI chặn đúng dòng 7 bug, 70%. Cả 5 lần chạy đều đúng 7 bug đó. Và không PR sạch nào bị chặn nhầm.
+Cảm ơn Duy. Đây là kết quả chính. Có 10 bug mà test để lọt, AI chặn được 7, và chỉ ra đúng dòng code bị lỗi. Nhóm chạy lại 5 lần, lần nào cũng đúng 7 bug đó. Và quan trọng không kém: không có PR sạch nào bị chặn oan.
 
 ### Slide 10 · Bảng số liệu (Đạt, 0:30)
 *Trên slide (trang 10/15): “3. What each gate caught (median of 5 runs)”*
-Chỉ có test, CI bắt 10 trên 20 bug; thêm AI lên 17 trên 20. Tính riêng AI trên cả 20 bug thì dao động 15 đến 17. Báo nhầm 0, không finding nào bịa. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, và bằng chứng nằm ngoài các dòng bị sửa, ví dụ lỗi 500 của b02 đến từ ràng buộc trong database. Nhóm đoán AI bắt 2 đến 4 bug, thực tế 7.
+Giờ nhìn cả 20 bug. Nếu chỉ có test, CI bắt được 10. Thêm AI vào thì lên 17. Suốt 5 lần chạy, AI không chặn oan PR sạch nào, và cũng không bịa ra lỗi nào. Còn 3 bug AI chưa lần nào bắt được: b02, b14 và b16. Lý do chung là luật bị vi phạm không có trong contract, và dấu hiệu lỗi cũng không nằm ở những dòng bị sửa. Ví dụ b02, lỗi 500 đến từ một ràng buộc trong database, mà AI thì không đọc database. Lúc đầu nhóm chỉ đoán AI bắt được 2 đến 4 bug, nên con số 7 khá bất ngờ.
 
 ### Slide 11 · Chi phí (Đạt, 0:30)
 *Trên slide (trang 11/15): “3. What one PR pays for the extra reader”*
-Cái giá: test mất 2,3 giây mỗi PR, AI thêm 3,7 giây. Khoảng 1.242 token vào, 62 token ra. Free tier nên 0 đồng; theo giá Standard khoảng 0,0005 USD một PR, nửa đô cho 1.000 PR. Cái giá ẩn là công người khi báo nhầm, mà ở đây là 0. Mời Duy cho xem trên GitHub.
+Vậy phải trả giá bao nhiêu? Về thời gian, test mất khoảng 2,3 giây mỗi PR, AI thêm khoảng 3,7 giây, tức chưa tới 4 giây. Về tiền, nhóm dùng gói miễn phí nên không mất đồng nào. Nếu trả theo giá Standard thì khoảng 0,0005 đô một PR, 1.000 PR mới tốn nửa đô. Thật ra cái tốn nhất là công người: mỗi lần AI chặn oan là có người phải đọc lại PR đó. Mà ở đây số lần chặn oan là 0. Giờ mời Duy cho mọi người xem nó chạy thật trên GitHub.
 
 ### Slide 12 · Trong CI thật: quay màn hình GitHub (Duy, 0:45)
 *Trên slide (trang 12/15): “4. The same reviewer, as a CI job”. Mở slide 2 giây, rồi chuyển sang trình duyệt (xem "Screen recording cue sheet" bên dưới).*
