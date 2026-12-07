@@ -12,7 +12,7 @@ Kết quả với Gemini 3.5 Flash-Lite: AI bắt được 7/10 bug mà test b�
 
 Repo có đủ log để chấm lại mà không cần API key: npm run measure -- --replay.
 
-Video thuyết trình: TODO
+Video thuyết trình: https://youtu.be/9IL26jHp9sU
 
 Repo, code và log để kiểm tra lại: https://github.com/DuyITLOR/agent-review-ci
 

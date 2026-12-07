@@ -10,3 +10,6 @@ course/
 
 # Local editor/agent tooling
 .serena/
+
+# Output of a local `npm run measure -- --replay` (compare with results/summary.md)
+results/replay/
