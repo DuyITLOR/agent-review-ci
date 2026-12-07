@@ -314,19 +314,19 @@ title: The numbers
 |---|---:|---:|
 | Baseline gate catches, of 20 bugs | 10 / 20 | 10–10 |
 | Reviewer catches, of the 10 bugs the tests miss | **7 / 10** | 7–7 |
+| Reviewer catches, of all 20 bugs | 17 / 20 | 15–17 |
 | Gate with reviewer catches, of 20 bugs | **17 / 20** | 17–17 |
 | False alarms, of 10 clean PRs | **0 / 10** | 0–0 |
 | Invented findings per run | 0 | 0–0 |
 
 <TheoryItem title="Never caught (0 of 5 runs)">
 
-**b02** any decision accepted → 500 · **b14** students read the review queue · **b16** unsure verdicts deduct marks. <br />
-All three break a rule that is <span class="hl">not in the contract the reviewer reads</span>.
+**b02** any decision → 500 · **b14** students read the queue · **b16** unsure deducts marks: the rule is <span class="hl">in neither the contract nor the changed lines</span>.
 
 </TheoryItem>
 
 <!--
-[Đạt · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7.
+[Đạt · ~35s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, cũng không nằm trong các dòng bị sửa. Nhóm đoán 2–4, thực tế 7.
 -->
 
 ---
@@ -340,13 +340,13 @@ title: The cost
 <TheoryItem title="Tests alone">
 <div class="big-num">2.3 s</div>
 
-median per PR
+median per PR (runs: 2.2–2.3 s)
 
 </TheoryItem>
 <TheoryItem title="Reviewer adds">
 <div class="big-num">+3.7 s</div>
 
-median per PR
+median per PR (runs: 3.6–3.8 s)
 
 </TheoryItem>
 <TheoryItem title="Money">
@@ -387,7 +387,7 @@ Posts a review with a comment on each line it quotes, and fails the job when it 
 
 </TheoryItem>
 
-<p class="text-[15px]! leading-6!"><b>PR #4</b>: a "refactor" that is bug b20, tests green, blocked on line 34. <b>PR #3</b>: a new feature, blocked on commit 1, passed after the fix.</p>
+<p class="text-[15px]! leading-6!">One demo PR per corpus patch (#5–#34). <b>#24</b> = b20: tests green, blocked on line 34 (right). <b>#18</b> = b14: both green, the miss. <b>#25</b> = c01: clean, both green. Screenshot: b20 on PR #4.</p>
 
 ::right::
 
@@ -442,14 +442,14 @@ title: Limits
 One small app; 20 bugs we wrote ourselves. Real bugs are messier and spread over more files.
 
 </TheoryItem>
-<TheoryItem title="What the reviewer sees">
+<TheoryItem title="One call, not an agent">
 
-Only the diff and the contract, not the rest of the code.
+It reads the diff and the contract once; it does not open other files or run the tests.
 
 </TheoryItem>
 <TheoryItem title="The prompt">
 
-It lists the bug classes our corpus draws from; a generic prompt may catch less.
+Written knowing our bug classes, so 7/10 is an upper bound; a generic prompt may catch less.
 
 </TheoryItem>
 <TheoryItem title="One model, one prompt">
@@ -460,7 +460,7 @@ Another model or tool may trade recall for precision. We tested one: gemini-3.5-
 </div>
 
 <!--
-[Duy · ~30s] Giới hạn: bộ bug tự viết, app nhỏ, prompt liệt kê đúng 7 loại lỗi, một model. Diff lớn, contract mơ hồ hay model khác có thể ra kết quả khác.
+[Duy · ~20s] Giới hạn: bộ bug tự viết, app nhỏ; prompt viết khi đã biết bộ bug nên 7/10 là mức cao nhất; chỉ gọi model một lần, chưa phải agent; một model.
 -->
 
 ---
