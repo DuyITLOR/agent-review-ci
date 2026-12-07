@@ -1,0 +1,31 @@
+{
+  "patch": {
+    "id": "c06",
+    "kind": "clean",
+    "category": "refactor",
+    "rule": "Writes needsReview with includes; same result."
+  },
+  "run": 5,
+  "baseline": {
+    "failed": false,
+    "ms": 2232,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": false,
+    "parseError": false,
+    "findings": 0,
+    "onTarget": 0,
+    "invented": 0,
+    "caught": null,
+    "falseAlarm": false,
+    "ms": 3510,
+    "usd": 0,
+    "inTok": 1144,
+    "outTok": 10,
+    "findingsDetail": []
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.414459ms)\n✔ an upheld violation takes off what the TA declared (0.05725ms)\n✔ an overturned violation takes off nothing (0.046833ms)\n✔ the mark never goes below 0 (0.048292ms)\n✔ violation and unsure need review; pass does not (0.613459ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 44.177833\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:51981) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (18.344333ms)\n✔ a lab that does not exist is 404 (3.975084ms)\n✔ an unknown token is 401 and publishes nothing (3.117ms)\n✔ a student of the class is 403 and publishes nothing (3.783ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.274042ms)\n✔ it refuses while reviews are pending (2.374583ms)\n✔ the TA of the class publishes a lab with no pending review (1.776042ms)\n✔ an admin may publish (4.92975ms)\n✔ publishing again is safe and does not move the time (1106.750125ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1218.324375\n"
+}

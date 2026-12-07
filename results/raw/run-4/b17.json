@@ -1,0 +1,15 @@
+{
+  "patch": "b17",
+  "run": 4,
+  "recordedAt": "2026-12-06T14:30:05.698Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/http.js\", \"quote\": \"res.end(JSON.stringify({ type: PROBLEM_BASE + slug, status, ...extra }));\", \"rule\": \"5. Error format broken\", \"reason\": \"The title property was removed from problem details errors, violating the RFC 9457 requirement for title.\"}]}",
+  "usage": {
+    "inTok": 1203,
+    "outTok": 81,
+    "usd": 0,
+    "ms": 3619
+  }
+}

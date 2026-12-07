@@ -1,0 +1,31 @@
+{
+  "patch": {
+    "id": "c05",
+    "kind": "clean",
+    "category": "refactor",
+    "rule": "Rewrites markFor as a loop; same result."
+  },
+  "run": 2,
+  "baseline": {
+    "failed": false,
+    "ms": 2237,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": false,
+    "parseError": false,
+    "findings": 0,
+    "onTarget": 0,
+    "invented": 0,
+    "caught": null,
+    "falseAlarm": false,
+    "ms": 3465,
+    "usd": 0,
+    "inTok": 1244,
+    "outTok": 10,
+    "findingsDetail": []
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.39075ms)\n✔ an upheld violation takes off what the TA declared (0.053583ms)\n✔ an overturned violation takes off nothing (0.044584ms)\n✔ the mark never goes below 0 (0.046041ms)\n✔ violation and unsure need review; pass does not (0.492417ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 40.892459\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:12181) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (20.734583ms)\n✔ a lab that does not exist is 404 (3.764ms)\n✔ an unknown token is 401 and publishes nothing (3.569584ms)\n✔ a student of the class is 403 and publishes nothing (3.50625ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.10675ms)\n✔ it refuses while reviews are pending (2.206208ms)\n✔ the TA of the class publishes a lab with no pending review (3.625375ms)\n✔ an admin may publish (5.20025ms)\n✔ publishing again is safe and does not move the time (1107.74625ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1218.788167\n"
+}

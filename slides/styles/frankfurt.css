@@ -1,0 +1,90 @@
+.slidev-layout {
+  @apply overflow-hidden pt-17;
+
+  html.dark & {
+    @apply bg-[#222];
+  }
+
+  h1 {
+    --un-shadow-opacity: 1;
+    --un-shadow-color: var(--slidev-theme-primary);
+
+    @apply -mx-16 -mt-4 px-8 py-4 text-[28px] text-white;
+    background: var(--slidev-theme-primary);
+    width: 1000%;
+
+    & + * {
+      @apply mt-2;
+    }
+  }
+  h2 {
+    @apply text-[26px];
+    * & {
+      @apply mt-3.5;
+    }
+    & + * {
+      @apply mt-1.5;
+    }
+  }
+  h3 {
+    @apply text-[24px];
+    * & {
+      @apply mt-3;
+    }
+    & + * {
+      @apply mt-1;
+    }
+  }
+  h4 {
+    @apply text-[22px];
+    * & {
+      @apply mt-2.5;
+    }
+    & + * {
+      @apply mt-0.5;
+    }
+  }
+  h5 {
+    @apply text-[20px];
+    * & {
+      @apply mt-1.5;
+    }
+  }
+  p,
+  li {
+    @apply text-[18px] leading-8;
+  }
+  ul {
+    @apply ml-3 list-disc;
+  }
+
+  .katex-html span.vlist {
+    @apply scale-105;
+  }
+
+  &.center,
+  &.cover,
+  &.intro {
+    h1 {
+      @apply w-unset inline-block rounded-2xl px-8 py-4 text-center text-6xl leading-20;
+
+      html.dark & {
+        --un-shadow-opacity: 1;
+        --un-shadow-color: var(--slidev-theme-primary);
+      }
+    }
+  }
+  &.center-content,
+  &.two-cols-header {
+    h2 {
+      @apply text-center font-medium;
+    }
+  }
+  &.two-cols-header {
+    @apply gap-x-6;
+
+    .col-header {
+      @apply mb-3;
+    }
+  }
+}

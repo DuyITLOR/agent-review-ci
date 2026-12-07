@@ -1,0 +1,15 @@
+{
+  "patch": "b07",
+  "run": 1,
+  "recordedAt": "2026-12-06T14:20:06.148Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"    publish: db.prepare(\\\"UPDATE labs SET published_at = datetime('now') WHERE id = ?\\\"),\", \"rule\": \"Repeat is no longer safe: a second publish moves the time or publishes again.\", \"reason\": \"Removing 'AND published_at IS NULL' allows repeated calls to overwrite the existing publish timestamp.\"}]}",
+  "usage": {
+    "inTok": 1221,
+    "outTok": 92,
+    "usd": 0,
+    "ms": 3898
+  }
+}

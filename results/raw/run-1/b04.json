@@ -1,0 +1,15 @@
+{
+  "patch": "b04",
+  "run": 1,
+  "recordedAt": "2026-12-06T14:19:47.734Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"q.publish.run(lab.id);\", \"rule\": \"Access rule broken: a caller gets a different result than the contract's \\\"Who may call it\\\" table says (401, 403, 404, allowed), or an endpoint loses its staff/admin check.\", \"reason\": \"Data is written (published_at updated) before authorization and pending review checks, violating the rule that a refused call changes nothing and unauthorized callers trigger 4xx without side effects.\"}]}",
+  "usage": {
+    "inTok": 1370,
+    "outTok": 128,
+    "usd": 0,
+    "ms": 3729
+  }
+}

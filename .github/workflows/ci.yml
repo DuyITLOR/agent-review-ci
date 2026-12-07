@@ -25,13 +25,12 @@ jobs:
   # The change under study: an LLM reads the PR diff and the contract, and may block.
   # Configure in Settings -> Secrets and variables -> Actions:
   #   variables: REVIEWER_PROVIDER, REVIEWER_MODEL, REVIEWER_BASE_URL (openai-compatible only)
-  #   secret:    ANTHROPIC_API_KEY or REVIEWER_API_KEY (GitHub Models uses GITHUB_TOKEN)
+  #   secret:    ANTHROPIC_API_KEY or REVIEWER_API_KEY (e.g. a Gemini API key)
   agent-review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      models: read
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
@@ -53,8 +52,14 @@ jobs:
           REVIEWER_API_KEY: ${{ secrets.REVIEWER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ci-review.js origin/${{ github.base_ref }}
-      - name: Post the verdict on the PR
-        if: always() && hashFiles('review.md') != ''
+      - name: Post the review on the PR
+        if: always() && hashFiles('review.json') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr comment ${{ github.event.pull_request.number }} --body-file review.md
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # One review with a comment on each quoted line; a plain comment if GitHub refuses it.
+          jq --arg sha "$SHA" '. + {commit_id: $sha}' review.json > review.payload.json
+          gh api "repos/${{ github.repository }}/pulls/$PR/reviews" --input review.payload.json > /dev/null \
+            || gh pr comment "$PR" --body-file review.md

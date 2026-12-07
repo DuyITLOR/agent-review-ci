@@ -1,0 +1,15 @@
+{
+  "patch": "b04",
+  "run": 3,
+  "recordedAt": "2026-12-06T14:25:47.592Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"+      q.publish.run(lab.id);\", \"rule\": \"Refused call changes state: data is written before or despite a 4xx.\", \"reason\": \"The publish query runs before checking staff access, enrollment, or pending reviews, which can write data on a 4xx request.\"}]}",
+  "usage": {
+    "inTok": 1370,
+    "outTok": 86,
+    "usd": 0,
+    "ms": 3861
+  }
+}

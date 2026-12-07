@@ -1,0 +1,40 @@
+{
+  "patch": {
+    "id": "b11",
+    "kind": "bug",
+    "category": "error-format",
+    "rule": "The 409 problem type is .../reviews-pending; the slug is changed."
+  },
+  "run": 3,
+  "baseline": {
+    "failed": true,
+    "ms": 2236,
+    "failing": [
+      "✖ it refuses while reviews are pending"
+    ],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": true,
+    "parseError": false,
+    "findings": 1,
+    "onTarget": 1,
+    "invented": 0,
+    "caught": true,
+    "falseAlarm": null,
+    "ms": 3292,
+    "usd": 0,
+    "inTok": 1194,
+    "outTok": 122,
+    "findingsDetail": [
+      {
+        "file": "src/app.js",
+        "quote": "return problem(res, 409, 'pending-reviews', 'Reviews are pending', { pending });",
+        "rule": "5. Error format broken: an error is not problem details with the right type, title, status and content type (contract specifies type as https://leetkob.example/problems/reviews-pending)",
+        "reason": "The error type identifier was changed from 'reviews-pending' to 'pending-reviews', breaking the expected problem details type contract."
+      }
+    ]
+  },
+  "expectedTestsCatch": true,
+  "baselineOutputTail": "✔ a lab that does not exist is 404 (4.122542ms)\n✔ an unknown token is 401 and publishes nothing (4.576625ms)\n✔ a student of the class is 403 and publishes nothing (2.610042ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (3.682333ms)\n✖ it refuses while reviews are pending (2.679375ms)\n✔ the TA of the class publishes a lab with no pending review (2.341417ms)\n✔ an admin may publish (4.552584ms)\n✔ publishing again is safe and does not move the time (1109.048917ms)\nℹ tests 9\nℹ suites 0\nℹ pass 8\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1250.67225\n\n✖ failing tests:\n\ntest at test/contract/publish.contract.test.js:50:1\n✖ it refuses while reviews are pending (2.679375ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'https://leetkob.example/problems/pending-reviews'\n  - 'https://leetkob.example/problems/reviews-pending'\n  \n      at assertProblem (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b11-w8YuFK/test/contract/publish.contract.test.js:18:10)\n      at TestContext.<anonymous> (file:///private/var/folders/h5/04g1243x0d1_9cg5q962v8jm0000gn/T/arc-b11-w8YuFK/test/contract/publish.contract.test.js:52:3)\n      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n      at async Test.run (node:internal/test_runner/test:1054:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'https://leetkob.example/problems/pending-reviews',\n    expected: 'https://leetkob.example/problems/reviews-pending',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+}

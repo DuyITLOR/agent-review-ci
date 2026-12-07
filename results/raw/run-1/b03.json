@@ -1,0 +1,15 @@
+{
+  "patch": "b03",
+  "run": 1,
+  "recordedAt": "2026-12-06T14:19:41.695Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"return problem(res, 404, 'not-found', 'No such lab');\", \"rule\": \"Access rule broken: a student enrolled in the lab's class must get 403, but is now getting 404\", \"reason\": \"Enrolled students must receive 403 according to the contract, but the code now returns 404.\"}]}",
+  "usage": {
+    "inTok": 1218,
+    "outTok": 105,
+    "usd": 0,
+    "ms": 3556
+  }
+}

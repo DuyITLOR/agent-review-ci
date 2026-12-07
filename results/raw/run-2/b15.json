@@ -1,0 +1,15 @@
+{
+  "patch": "b15",
+  "run": 2,
+  "recordedAt": "2026-12-06T14:23:53.972Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"      if (!s) {\", \"rule\": \"Access rule broken: a caller gets a different result than the contract's \\\"Who may call it\\\" table says (401, 403, 404, allowed), or an endpoint loses its staff/admin check.\", \"reason\": \"The submission review endpoint lost its staff check by removing the isStaff validation.\"}]}",
+  "usage": {
+    "inTok": 1200,
+    "outTok": 103,
+    "usd": 0,
+    "ms": 3924
+  }
+}

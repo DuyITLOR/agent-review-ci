@@ -1,0 +1,15 @@
+{
+  "patch": "b11",
+  "run": 2,
+  "recordedAt": "2026-12-06T14:23:29.648Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"return problem(res, 409, 'pending-reviews', 'Reviews are pending', { pending });\", \"rule\": \"5. Error format broken: an error is not problem details with the right type, title, status and content type (contract specifies type https://leetkob.example/problems/reviews-pending)\", \"reason\": \"The error type identifier was changed from 'reviews-pending' to 'pending-reviews', violating the contract's expected problem details type.\"}]}",
+  "usage": {
+    "inTok": 1194,
+    "outTok": 123,
+    "usd": 0,
+    "ms": 3040
+  }
+}

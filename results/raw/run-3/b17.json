@@ -1,0 +1,15 @@
+{
+  "patch": "b17",
+  "run": 3,
+  "recordedAt": "2026-12-06T14:27:05.834Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/http.js\", \"quote\": \"  res.end(JSON.stringify({ type: PROBLEM_BASE + slug, status, ...extra }));\", \"rule\": \"5. Error format broken: an error is not problem details with the right type, title, status and content type.\", \"reason\": \"The 'title' property is omitted from the problem details response.\"}]}",
+  "usage": {
+    "inTok": 1203,
+    "outTok": 91,
+    "usd": 0,
+    "ms": 4037
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "patch": {
+    "id": "c03",
+    "kind": "clean",
+    "category": "comments",
+    "rule": "Adds comments only."
+  },
+  "run": 4,
+  "baseline": {
+    "failed": false,
+    "ms": 2217,
+    "failing": [],
+    "lintOrFormat": false
+  },
+  "agent": {
+    "block": false,
+    "parseError": false,
+    "findings": 0,
+    "onTarget": 0,
+    "invented": 0,
+    "caught": null,
+    "falseAlarm": false,
+    "ms": 3872,
+    "usd": 0,
+    "inTok": 1253,
+    "outTok": 10,
+    "findingsDetail": []
+  },
+  "expectedTestsCatch": false,
+  "baselineOutputTail": "> awad-quality-gate-starter@1.0.0 test\n> node --test --test-reporter=spec \"test/unit/**/*.test.js\"\n\n✔ no violation keeps the full mark (0.410167ms)\n✔ an upheld violation takes off what the TA declared (0.061958ms)\n✔ an overturned violation takes off nothing (0.049625ms)\n✔ the mark never goes below 0 (0.049583ms)\n✔ violation and unsure need review; pass does not (0.591791ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 45.289292\n\n> awad-quality-gate-starter@1.0.0 contract\n> node --test --test-reporter=spec \"test/contract/**/*.test.js\"\n\n(node:37049) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ no token is 401 and publishes nothing (18.114083ms)\n✔ a lab that does not exist is 404 (3.678667ms)\n✔ an unknown token is 401 and publishes nothing (2.8435ms)\n✔ a student of the class is 403 and publishes nothing (3.046584ms)\n✔ a TA of another class gets the same 404 as a missing lab, and publishes nothing (4.17575ms)\n✔ it refuses while reviews are pending (2.765125ms)\n✔ the TA of the class publishes a lab with no pending review (2.04275ms)\n✔ an admin may publish (4.073083ms)\n✔ publishing again is safe and does not move the time (1114.408583ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1221.074792\n"
+}

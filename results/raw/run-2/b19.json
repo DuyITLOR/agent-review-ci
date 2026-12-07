@@ -1,0 +1,15 @@
+{
+  "patch": "b19",
+  "run": 2,
+  "recordedAt": "2026-12-06T14:24:18.069Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"if (!isStaff(me, lab.id)) {\", \"rule\": \"1. Access rule broken: a caller gets a different result than the contract's \\\"Who may call it\\\" table says (401, 403, 404, allowed), or an endpoint loses its staff/admin check.\", \"reason\": \"The staff check was changed to use lab.id instead of lab.class_id, breaking authorization for TAs and admins.\"}]}",
+  "usage": {
+    "inTok": 1239,
+    "outTok": 122,
+    "usd": 0,
+    "ms": 4005
+  }
+}

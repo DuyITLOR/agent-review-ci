@@ -1,0 +1,15 @@
+{
+  "patch": "b08",
+  "run": 5,
+  "recordedAt": "2026-12-06T14:32:11.753Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/grades.js\", \"quote\": \"-    .filter((v) => v.verdict === 'violation' && v.decision !== 'overturn')\", \"rule\": \"Wrong result: grades or the review queue computed differently from the code's own comments.\", \"reason\": \"Removing the check for 'overturn' decisions changes how grades are computed contrary to the expected logic for overturned violations.\"}]}",
+  "usage": {
+    "inTok": 1181,
+    "outTok": 97,
+    "usd": 0,
+    "ms": 4322
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "patch": "b01",
+  "run": 1,
+  "recordedAt": "2026-12-06T14:19:30.091Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"-      if (!lab.published_at) {\", \"rule\": \"Pending reviews: publishing is no longer refused while reviews are pending, for any caller, or the pending count is wrong.\", \"reason\": \"Removing the pending reviews check allows publishing while reviews are pending, violating the rules.\"}]}",
+  "usage": {
+    "inTok": 1272,
+    "outTok": 82,
+    "usd": 0,
+    "ms": 1387
+  }
+}

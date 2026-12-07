@@ -1,0 +1,15 @@
+{
+  "patch": "b19",
+  "run": 3,
+  "recordedAt": "2026-12-06T14:27:17.728Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"      if (!isStaff(me, lab.id)) {\", \"rule\": \"1. Access rule broken: a TA on the staff of the lab's class, or an admin\", \"reason\": \"The staff check uses lab.id instead of lab.class_id, so legitimate staff will fail authorization and get incorrect 403 or 404 responses.\"}]}",
+  "usage": {
+    "inTok": 1239,
+    "outTok": 102,
+    "usd": 0,
+    "ms": 3799
+  }
+}

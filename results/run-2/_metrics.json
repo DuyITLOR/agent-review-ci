@@ -1,0 +1,17 @@
+{
+  "bugs": 20,
+  "clean": 10,
+  "bugsMissedByTests": 10,
+  "testsCatchPct": 50,
+  "agentCatchOnMissedPct": 70,
+  "agentCatchAllBugsPct": 85,
+  "gateWithAgentCatchPct": 85,
+  "falseAlarmPct": 0,
+  "blocksWithoutOnTargetFinding": 0,
+  "inventedFindings": 0,
+  "parseErrors": 0,
+  "baselineSecPerPr": 2.2809999999999997,
+  "agentSecPerPr": 3.6105,
+  "agentUsdPerPr": 0,
+  "agentUsdTotal": 0
+}

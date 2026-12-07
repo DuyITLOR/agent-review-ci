@@ -2,6 +2,14 @@
 
 SEMINAR F3 · CSC13114 Advanced Web Application Development · 23KTPM1 · HK1 2026–2027
 
+## Team
+
+| Student ID | Name | GitHub | Talk part |
+| --- | --- | --- | --- |
+| 23127178 | Lê Nhựt Duy | [DuyITLOR](https://github.com/DuyITLOR) | slides 5–8, 12–15 (how it is built, scoring, both demos, recommendation) |
+| 23127334 | Nguyễn Thành Dâng | [ThanhDang-Vn](https://github.com/ThanhDang-Vn) | slides 1–4 (cover, question, why ask, setup) |
+| 23127344 | Trương Thành Đạt | [trwng-thdat](https://github.com/trwng-thdat) | slides 9–11 (headline, numbers, cost) |
+
 **Question.** When an LLM reviewer is added to a CI gate that already runs lint, unit and
 contract tests, how many seeded contract-breaking bugs that the tests miss does it block (%),
 how many clean PRs does it wrongly block (%), and what does it add per PR in time (s) and
@@ -26,23 +34,30 @@ npm run measure -- --replay   # recompute every number from the recorded replies
 ```
 
 `--replay` re-runs the test gate on every patch and re-scores the model replies stored in
-`results/raw/`. It writes to `results/replay/`; compare `results/replay/summary.md` with
+`results/raw/`. It takes about 6 minutes (150 gate runs, about 2.3 s each) and prints one line
+per PR as it goes; it is not stuck. It writes to `results/replay/`; compare `results/replay/summary.md` with
 `results/summary.md`.
 
 ### Live run (calls a model)
 
 ```bash
-# Claude
-export REVIEWER_PROVIDER=anthropic ANTHROPIC_API_KEY=... REVIEWER_MODEL=<model id from Anthropic docs>
-
-# or any OpenAI-compatible server (GitHub Models, OpenRouter, OpenAI, local Ollama)
-export REVIEWER_PROVIDER=openai-compatible REVIEWER_BASE_URL=<base url> REVIEWER_API_KEY=... REVIEWER_MODEL=<model id>
-
-# prices per million tokens, from the provider's pricing page (0 for a free tier)
-export REVIEWER_USD_PER_MTOK_IN=... REVIEWER_USD_PER_MTOK_OUT=...
-export MAX_USD=2              # the run stops when it has spent more than this
-
+cp .env.example .env          # git-ignored; npm scripts read it
+# fill REVIEWER_API_KEY (Gemini key from https://aistudio.google.com/apikey)
+npm run list-models           # copy the exact model id into REVIEWER_MODEL
 npm run measure               # 5 runs; options: --runs N, --only b01,c01
+```
+
+The official run used `gemini-3.5-flash-lite` on the Gemini API free tier through its
+OpenAI-compatible endpoint (`.env.example`). Any OpenAI-compatible server works (OpenRouter,
+OpenAI, a local Ollama), and so does `REVIEWER_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`.
+GitHub Models was retired on 2026-07-30 and no longer works (`SOURCES.md`).
+`MAX_USD` (default 2) stops a paid run once it has spent more.
+
+### Check the report
+
+```bash
+npm run verify-report         # REPORT.md's results table must equal one generated from results/summary.json
+npm run resummarize           # rebuild results/summary.* from the per-PR records, no model call
 ```
 
 ## Layout
@@ -75,20 +90,49 @@ node corpus/build-corpus.mjs && npm run verify-corpus   # every line must say ok
 
 ## The CI gate on real PRs
 
-`.github/workflows/ci.yml` has two jobs: `gates` (the baseline, required on `main`) and
-`agent-review` (the reviewer on the PR diff, posts its verdict as a comment). Configure the
-reviewer in *Settings → Secrets and variables → Actions*:
+`.github/workflows/ci.yml` runs two jobs on every pull request:
 
-| Name | Kind | Example |
-|---|---|---|
-| `REVIEWER_PROVIDER` | variable | `anthropic` or `openai-compatible` |
-| `REVIEWER_MODEL` | variable | the model id, as the provider's docs spell it |
-| `REVIEWER_BASE_URL` | variable | openai-compatible only |
-| `REVIEWER_MODE` | variable | `warn` to comment without failing |
-| `ANTHROPIC_API_KEY` / `REVIEWER_API_KEY` | secret | GitHub Models uses the built-in `GITHUB_TOKEN` |
+- `gates`: `npm ci` + `npm run check` in `app/` (lint, format, unit and contract tests). This is
+  the baseline and the required check on `main`.
+- `agent-review`: `scripts/ci-review.js` sends the PR diff and `app/docs/contract/*.md` to the
+  same reviewer the measurement scores (`reviewer/index.js`, `reviewer/prompt.md`), posts a PR
+  review with one comment on each line it quotes, and fails the job when it blocks.
 
-With no reviewer configured, the job passes and says so (fail-open); so does an API error or a
-reply that is not valid JSON. The test job stays the deterministic gate.
+### Set up the agent review on your fork
+
+1. **Get a key.** Create a Gemini API key at <https://aistudio.google.com/apikey> (free tier;
+   usage and limits per project at <https://aistudio.google.com/usage>).
+2. **Add the secret and the variables** in *Settings → Secrets and variables → Actions*, or with
+   the GitHub CLI:
+
+   ```bash
+   gh secret set REVIEWER_API_KEY                       # paste the key when asked
+   gh variable set REVIEWER_PROVIDER --body openai-compatible
+   gh variable set REVIEWER_BASE_URL --body https://generativelanguage.googleapis.com/v1beta/openai
+   gh variable set REVIEWER_MODEL    --body gemini-3.5-flash-lite
+   gh variable set REVIEWER_MODE     --body warn       # optional: comment only, never fail
+   ```
+
+   | Name | Kind | Value we used |
+   |---|---|---|
+   | `REVIEWER_API_KEY` | secret | the Gemini key |
+   | `REVIEWER_PROVIDER` | variable | `openai-compatible` (or `anthropic` with secret `ANTHROPIC_API_KEY`) |
+   | `REVIEWER_BASE_URL` | variable | `https://generativelanguage.googleapis.com/v1beta/openai` |
+   | `REVIEWER_MODEL` | variable | `gemini-3.5-flash-lite` (exact ids: `npm run list-models`) |
+   | `REVIEWER_MODE` | variable | unset = blocks; `warn` = comments without failing |
+
+3. **Protect `main`** (optional): *Settings → Branches* → require a pull request and the `gates`
+   check. Add `agent-review` as required too if its verdict should block merges.
+4. **Check it works:** open a PR that changes `app/`. The `agent-review` job posts a review that
+   starts with "🤖 Agent review"; a blocking finding appears as a comment on the quoted line, as on
+   [PR #4](https://github.com/DuyITLOR/agent-review-ci/pull/4).
+
+**Fail-open.** With no reviewer configured, an API error (for example a rate limit, HTTP 429,
+after 4 retries) or a reply that is not valid JSON, the job passes and says why in its comment.
+The test job stays the deterministic gate.
+
+**Demo PRs.** PRs #1, #3, #4 and the `demo/<id>` PRs (one per corpus patch) exist to show the
+two jobs. They are never merged: merging would put a seeded bug into the clean app.
 
 ## Source
 

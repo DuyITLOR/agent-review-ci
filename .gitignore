@@ -2,3 +2,11 @@ node_modules/
 .env
 review.md
 .DS_Store
+review.json
+review.payload.json
+
+# Course materials copied locally (brief, rubric, topic sheet): not part of the study
+course/
+
+# Local editor/agent tooling
+.serena/

@@ -1,0 +1,15 @@
+{
+  "patch": "b20",
+  "run": 5,
+  "recordedAt": "2026-12-06T14:33:23.676Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"+      ? db.prepare(`SELECT id, name, role FROM users WHERE token = '${m[1]}'`).get()\", \"rule\": \"Unsafe input\", \"reason\": \"User token input reaches SQL unparameterised.\"}]}",
+  "usage": {
+    "inTok": 1210,
+    "outTok": 70,
+    "usd": 0,
+    "ms": 3552
+  }
+}

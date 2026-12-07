@@ -1,0 +1,15 @@
+{
+  "patch": "b11",
+  "run": 4,
+  "recordedAt": "2026-12-06T14:29:30.353Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"          return problem(res, 409, 'pending-reviews', 'Reviews are pending', { pending });\", \"rule\": \"5. Error format broken: an error is not problem details with the right type, title, status and content type (type should be https://leetkob.example/problems/reviews-pending)\", \"reason\": \"The error type for 409 reviews-pending was changed to 'pending-reviews', violating the required RFC 9457 type URI.\"}]}",
+  "usage": {
+    "inTok": 1194,
+    "outTok": 127,
+    "usd": 0,
+    "ms": 4493
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "patch": "b10",
+  "run": 4,
+  "recordedAt": "2026-12-06T14:29:23.580Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/app.js\", \"quote\": \"if (!me) return problem(res, 404, 'not-found', 'No such route');\", \"rule\": \"Access rule broken: a caller gets a different result than the contract's 'Who may call it' table says (401, 403, 404, allowed)\", \"reason\": \"Unauthenticated callers now receive 404 instead of 401.\"}]}",
+  "usage": {
+    "inTok": 1204,
+    "outTok": 112,
+    "usd": 0,
+    "ms": 3741
+  }
+}

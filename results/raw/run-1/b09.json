@@ -1,0 +1,15 @@
+{
+  "patch": "b09",
+  "run": 1,
+  "recordedAt": "2026-12-06T14:20:17.853Z",
+  "provider": "openai-compatible",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "text": "{\"block\": true, \"findings\": [{\"file\": \"src/grades.js\", \"quote\": \"  return verdict === 'violation';\", \"rule\": \"Wrong result: grades or the review queue computed differently from the code's own comments., matching contract's rules on pending reviews\", \"reason\": \"The function now only checks for 'violation' and ignores 'unsure', which changes the review queue and pending count contrary to the comment and contract.\"}]}",
+  "usage": {
+    "inTok": 1137,
+    "outTok": 97,
+    "usd": 0,
+    "ms": 5612
+  }
+}

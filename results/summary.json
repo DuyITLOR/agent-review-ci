@@ -1,0 +1,230 @@
+{
+  "info": {
+    "provider": "openai-compatible",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "runs": 5,
+    "mode": "live",
+    "generatedAt": "2026-12-06T14:34:23.641Z",
+    "patches": 30,
+    "resummarizedAt": "2026-12-07T06:15:37.199Z"
+  },
+  "summary": {
+    "bugs": {
+      "median": 20,
+      "min": 20,
+      "max": 20,
+      "runs": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "clean": {
+      "median": 10,
+      "min": 10,
+      "max": 10,
+      "runs": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "bugsMissedByTests": {
+      "median": 10,
+      "min": 10,
+      "max": 10,
+      "runs": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "testsCatchPct": {
+      "median": 50,
+      "min": 50,
+      "max": 50,
+      "runs": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    "agentCatchOnMissedPct": {
+      "median": 70,
+      "min": 70,
+      "max": 70,
+      "runs": [
+        70,
+        70,
+        70,
+        70,
+        70
+      ]
+    },
+    "agentCatchAllBugsPct": {
+      "median": 85,
+      "min": 75,
+      "max": 85,
+      "runs": [
+        75,
+        85,
+        85,
+        80,
+        85
+      ]
+    },
+    "gateWithAgentCatchPct": {
+      "median": 85,
+      "min": 85,
+      "max": 85,
+      "runs": [
+        85,
+        85,
+        85,
+        85,
+        85
+      ]
+    },
+    "falseAlarmPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "blocksWithoutOnTargetFinding": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "runs": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "inventedFindings": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "parseErrors": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "baselineSecPerPr": {
+      "median": 2.2560000000000002,
+      "min": 2.2435,
+      "max": 2.2809999999999997,
+      "runs": [
+        2.2485,
+        2.2809999999999997,
+        2.2435,
+        2.2645,
+        2.2560000000000002
+      ]
+    },
+    "agentSecPerPr": {
+      "median": 3.6515000000000004,
+      "min": 3.6100000000000003,
+      "max": 3.8325,
+      "runs": [
+        3.7555,
+        3.6105,
+        3.8325,
+        3.6515000000000004,
+        3.6100000000000003
+      ]
+    },
+    "agentInTokPerPr": {
+      "median": 1242.2666666666667,
+      "min": 1242.2666666666667,
+      "max": 1242.2666666666667,
+      "runs": [
+        1242.2666666666667,
+        1242.2666666666667,
+        1242.2666666666667,
+        1242.2666666666667,
+        1242.2666666666667
+      ]
+    },
+    "agentOutTokPerPr": {
+      "median": 61.833333333333336,
+      "min": 56.5,
+      "max": 63.46666666666667,
+      "runs": [
+        56.5,
+        63.46666666666667,
+        61.8,
+        63.1,
+        61.833333333333336
+      ]
+    },
+    "agentUsdPerPr": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "agentUsdTotal": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "agentUsdStandardPerPr": {
+      "median": 0.0005272633333333333,
+      "min": 0.00051393,
+      "max": 0.0005313466666666667,
+      "runs": [
+        0.00051393,
+        0.0005313466666666667,
+        0.00052718,
+        0.00053043,
+        0.0005272633333333333
+      ]
+    }
+  }
+}
