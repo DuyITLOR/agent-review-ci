@@ -6,9 +6,9 @@ SEMINAR F3 · CSC13114 Advanced Web Application Development · 23KTPM1 · HK1 20
 
 | Student ID | Name | GitHub | Talk part |
 | --- | --- | --- | --- |
-| 23127178 | Lê Nhựt Duy | [DuyITLOR](https://github.com/DuyITLOR) | A: slides 1–6 (question, method, how it is built) |
-| 23127334 | Nguyễn Thành Dâng | [ThanhDang-Vn](https://github.com/ThanhDang-Vn) | B: slides 7–10 (scoring, demo, results) |
-| 23127344 | Trương Thành Đạt | [trwng-thdat](https://github.com/trwng-thdat) | C: slides 11–15 (cost, CI, recommendation) |
+| 23127178 | Lê Nhựt Duy | [DuyITLOR](https://github.com/DuyITLOR) | slides 5–8, 12–15 (how it is built, scoring, both demos, recommendation) |
+| 23127334 | Nguyễn Thành Dâng | [ThanhDang-Vn](https://github.com/ThanhDang-Vn) | slides 1–4 (cover, question, why ask, setup) |
+| 23127344 | Trương Thành Đạt | [trwng-thdat](https://github.com/trwng-thdat) | slides 9–11 (headline, numbers, cost) |
 
 **Question.** When an LLM reviewer is added to a CI gate that already runs lint, unit and
 contract tests, how many seeded contract-breaking bugs that the tests miss does it block (%),

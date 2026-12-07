@@ -35,7 +35,7 @@ layout: cover
 </ul>
 
 <!--
-[A · ~20s] Em chào thầy và các bạn. Nhóm em gồm Duy, Dâng và Đạt, làm topic F3: Agent code review in CI.
+[Dâng · ~20s] Em chào thầy và các bạn. Nhóm em gồm Dâng, Duy và Đạt, làm topic F3: Agent code review in CI.
 -->
 
 ---
@@ -77,7 +77,7 @@ What does it add to **every PR**?
 </div>
 
 <!--
-[A · ~30s] Câu hỏi của nhóm: CI đã có lint và test, thì gắn thêm AI review có đáng không? Đo ba thứ: % bug test bỏ sót mà AI chặn, % PR sạch bị chặn nhầm, và giây + tiền mỗi PR. Baseline là cùng CI nhưng không có AI.
+[Dâng · ~25s] Câu hỏi của nhóm: CI đã có lint và test, thì gắn thêm AI review có đáng không? Đo ba thứ: % bug test bỏ sót mà AI chặn, % PR sạch bị chặn nhầm, và giây + tiền mỗi PR. Baseline là cùng CI nhưng không có AI.
 -->
 
 ---
@@ -107,7 +107,7 @@ layout: two-cols-header
 <p class="mt-6! italic">Each gap is a bug in our corpus (b12, b18, b17) that still goes green. Can a reviewer that reads the diff and the contract close that gap?</p>
 
 <!--
-[A · ~40s] App chấm lab Session 7: còn bài violation/unsure chưa xem thì không được publish (không rút lại được). Test chỉ thử violation, quên unsure. PR quên unsure (b12) vẫn xanh → sinh viên nhận điểm sai. AI có phát hiện trước khi merge không?
+[Dâng · ~40s] App chấm lab Session 7: còn bài violation/unsure chưa xem thì không được publish (không rút lại được). Test chỉ thử violation, quên unsure. PR quên unsure (b12) vẫn xanh → sinh viên nhận điểm sai. AI có phát hiện trước khi merge không?
 -->
 
 ---
@@ -139,7 +139,7 @@ Diff + contract in, JSON verdict out. Blocks only on 7 listed bug classes; **unc
 </TheoryItem>
 
 <!--
-[A · ~35s] Hai phiên bản chỉ khác đúng một bước: thêm một lần gọi model, đưa diff + contract, nhận JSON. Giữ cố định app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.
+[Dâng · ~30s] Hai phiên bản chỉ khác đúng một bước: thêm một lần gọi model, đưa diff + contract, nhận JSON. Giữ cố định app, prompt, model Gemini 3.5 Flash-Lite, temperature 0 và máy chạy.
 -->
 
 ---
@@ -182,7 +182,7 @@ layout: two-cols-header
 <p class="text-[15px]! leading-6!">The measurement calls the <b>same</b> <code>reviewer/index.js</code>.</p>
 
 <!--
-[A · ~30s] Giới thiệu cách dựng: PR mở thì GitHub Actions chạy 2 job. gates = test. agent-review = lấy diff + contract, gọi Gemini với prompt cố định, nhận JSON, comment lên từng dòng. Setup: 1 secret + 3 biến. Phần đo dùng lại đúng reviewer này.
+[Duy · ~30s] Giới thiệu cách dựng: PR mở thì GitHub Actions chạy 2 job. gates = test. agent-review = lấy diff + contract, gọi Gemini với prompt cố định, nhận JSON, comment lên từng dòng. Setup: 1 secret + 3 biến. Phần đo dùng lại đúng reviewer này.
 -->
 
 ---
@@ -216,7 +216,7 @@ Renames, refactors, comments, an extracted helper: behaviour unchanged.
 Every missed bug has a **probe**: it passes on the clean app and fails on the patched one (`npm run verify-corpus`).
 
 <!--
-[A · ~30s] 30 PR giả: 10 bug test bắt được, 10 bug test bỏ sót (mỗi bug có probe chứng minh), 10 PR sạch. Giờ mời Dâng.
+[Duy · ~30s] 30 PR giả: 10 bug test bắt được, 10 bug test bỏ sót (mỗi bug có probe chứng minh), 10 PR sạch.
 -->
 
 ---
@@ -257,7 +257,7 @@ Quotes a line that is not in the diff.
 Scored by code (`scripts/score.js`), not by an LLM judge.
 
 <!--
-[B · ~35s] Cảm ơn Duy. Chấm hoàn toàn bằng code: bắt được = chặn VÀ trích đúng dòng PR sửa. Chặn PR sạch là báo nhầm. Trích dòng không có trong diff là bịa.
+[Duy · ~35s] Chấm hoàn toàn bằng code: bắt được = chặn VÀ trích đúng dòng PR sửa. Chặn PR sạch là báo nhầm. Trích dòng không có trong diff là bịa.
 -->
 
 ---
@@ -280,7 +280,7 @@ title: The measurement
 Lines copied from the official run log (`results/run-1/`). Every raw model reply is in `results/raw/`.
 
 <!--
-[B · ~45s] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
+[Duy · ~45s] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
 -->
 
 ---
@@ -300,7 +300,7 @@ layout: center
 </div>
 
 <!--
-[B · ~35s] Con số chính: 7 trên 10 bug test bỏ sót bị AI chặn đúng dòng, cả 5 lần giống hệt nhau, và 0 PR sạch bị chặn nhầm.
+[Đạt · ~35s] Con số chính: 7 trên 10 bug test bỏ sót bị AI chặn đúng dòng, cả 5 lần giống hệt nhau, và 0 PR sạch bị chặn nhầm.
 -->
 
 ---
@@ -326,7 +326,7 @@ All three break a rule that is <span class="hl">not in the contract the reviewer
 </TheoryItem>
 
 <!--
-[B · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7. Mời Đạt.
+[Đạt · ~40s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Đều phá luật không nằm trong contract AI được đọc. Nhóm đoán chỉ 2–4, thực tế 7.
 -->
 
 ---
@@ -362,7 +362,7 @@ The hidden cost is people: every false alarm is a PR someone must read twice. We
 <p class="text-sm! opacity-70">Prices from the provider's pricing page, read 2026-12-06 (SOURCES.md).</p>
 
 <!--
-[C · ~30s] Cảm ơn Dâng. Cái giá: +3,7 giây mỗi PR trên gate 2,3 giây; khoảng 1.242 token vào, 62 ra; 0 đồng free tier, khoảng 0,0005 USD theo giá Standard. 0 báo nhầm nên không tốn công người.
+[Đạt · ~30s] Cái giá: +3,7 giây mỗi PR trên gate 2,3 giây; khoảng 1.242 token vào, 62 ra; 0 đồng free tier, khoảng 0,0005 USD theo giá Standard. 0 báo nhầm nên không tốn công người.
 -->
 
 ---
@@ -394,7 +394,7 @@ Posts a review with a comment on each line it quotes, and fails the job when it 
 <img src="/img/pr4-review.png" class="rounded-lg shadow max-h-88 mx-auto" alt="PR #4: agent-review comments HIGH unsafe input on app/src/app.js line 34" />
 
 <!--
-[C · ~40s] Chuyển sang quay màn hình GitHub: danh sách 30 PR demo → PR #24 (Checks: gates xanh, agent-review đỏ; Files changed: comment dòng 34) → PR #18 (AI bỏ sót b14) → PR #25 (PR sạch, cả hai xanh).
+[Duy · ~40s] Chuyển sang quay màn hình GitHub: danh sách 30 PR demo → PR #24 (Checks: gates xanh, agent-review đỏ; Files changed: comment dòng 34) → PR #18 (AI bỏ sót b14) → PR #25 (PR sạch, cả hai xanh).
 -->
 
 ---
@@ -426,7 +426,7 @@ title: Recommendation
 <p class="italic">Either way: the tests stay the gate. The reviewer only adds to it.</p>
 
 <!--
-[C · ~40s] Khuyến nghị: nên gắn để chặn thật khi luật đã được viết ra và diff cho thấy thay đổi. Không trông cậy khi luật nằm ngoài những gì nó đọc: viết test. Không thay test. Diff lớn: chạy warn mode trước.
+[Duy · ~40s] Khuyến nghị: nên gắn để chặn thật khi luật đã được viết ra và diff cho thấy thay đổi. Không trông cậy khi luật nằm ngoài những gì nó đọc: viết test. Không thay test. Diff lớn: chạy warn mode trước.
 -->
 
 ---
@@ -460,7 +460,7 @@ Another model or tool may trade recall for precision. We tested one: gemini-3.5-
 </div>
 
 <!--
-[C · ~30s] Giới hạn: bộ bug tự viết, app nhỏ, prompt liệt kê đúng 7 loại lỗi, một model. Diff lớn, contract mơ hồ hay model khác có thể ra kết quả khác.
+[Duy · ~30s] Giới hạn: bộ bug tự viết, app nhỏ, prompt liệt kê đúng 7 loại lỗi, một model. Diff lớn, contract mơ hồ hay model khác có thể ra kết quả khác.
 -->
 
 ---
@@ -483,5 +483,5 @@ npm run measure -- --replay
 </div>
 
 <!--
-[C · ~25s] Ai cũng chạy lại được: clone, npm run setup, npm run measure -- --replay, không cần key. Kết luận: AI review bắt phần lớn bug test bỏ sót, gần như miễn phí, nhưng chỉ bắt được những gì nó được đọc. Cảm ơn thầy và các bạn.
+[Duy · ~25s] Ai cũng chạy lại được: clone, npm run setup, npm run measure -- --replay, không cần key. Kết luận: AI review bắt phần lớn bug test bỏ sót, gần như miễn phí, nhưng chỉ bắt được những gì nó được đọc. Cảm ơn thầy và các bạn.
 -->
