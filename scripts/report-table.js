@@ -6,15 +6,13 @@
 //   npm run verify-report           fail if REPORT.md's block differs from the generated one
 //
 // Markers in REPORT.md: <!-- results:start --> ... <!-- results:end -->
-// Converted cost uses the Standard price from SOURCES.md (USD 0.30 in, 2.50 out per 1M tokens);
-// the free tier bill is 0.
+// Converted cost is summary.agentUsdStandardPerPr (scripts/summarize.js: tokens × the Standard
+// price in SOURCES.md, USD 0.30 in, 2.50 out per 1M tokens); the free tier bill is 0.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './gate.js';
 
-const USD_IN = 0.3;
-const USD_OUT = 2.5;
 const START = '<!-- results:start -->';
 const END = '<!-- results:end -->';
 
@@ -31,8 +29,7 @@ const of = (k, total) => {
   const r = min === max ? `${c(median)}/${total}` : `${c(median)}/${total} [${c(min)}–${c(max)}]`;
   return `${r} · ${range(k, 0, '%')}`;
 };
-const conv = (inTok, outTok) => (inTok * USD_IN + outTok * USD_OUT) / 1e6;
-const usdMed = conv(s.agentInTokPerPr.median, s.agentOutTokPerPr.median);
+const usdMed = s.agentUsdStandardPerPr.median;
 
 const rows = [
   ['Baseline gate (tests) catches, of 20 bugs', of('testsCatchPct', 20)],

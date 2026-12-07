@@ -20,5 +20,6 @@
 | Agent time per PR (median) | s | 3.7 | 3.6 | 3.8 | 3.8, 3.6, 3.8, 3.7, 3.6 |
 | Agent input tokens per PR (mean) | tokens | 1242.3 | 1242.3 | 1242.3 | 1242.3, 1242.3, 1242.3, 1242.3, 1242.3 |
 | Agent output tokens per PR (mean) | tokens | 61.8 | 56.5 | 63.5 | 56.5, 63.5, 61.8, 63.1, 61.8 |
-| Agent cost per PR (mean) | USD | 0.0000 | 0.0000 | 0.0000 | 0.0000, 0.0000, 0.0000, 0.0000, 0.0000 |
-| Agent cost per run (all PRs) | USD | 0.0000 | 0.0000 | 0.0000 | 0.0000, 0.0000, 0.0000, 0.0000, 0.0000 |
+| Agent cost per PR (mean) | USD | 0.00000 | 0.00000 | 0.00000 | 0.00000, 0.00000, 0.00000, 0.00000, 0.00000 |
+| Agent cost per run (all PRs) | USD | 0.00000 | 0.00000 | 0.00000 | 0.00000, 0.00000, 0.00000, 0.00000, 0.00000 |
+| Agent cost per PR at the Standard price (mean, converted) | USD | 0.00053 | 0.00051 | 0.00053 | 0.00051, 0.00053, 0.00053, 0.00053, 0.00053 |

@@ -34,7 +34,8 @@ npm run measure -- --replay   # recompute every number from the recorded replies
 ```
 
 `--replay` re-runs the test gate on every patch and re-scores the model replies stored in
-`results/raw/`. It writes to `results/replay/`; compare `results/replay/summary.md` with
+`results/raw/`. It takes about 6 minutes (150 gate runs, about 2.3 s each) and prints one line
+per PR as it goes; it is not stuck. It writes to `results/replay/`; compare `results/replay/summary.md` with
 `results/summary.md`.
 
 ### Live run (calls a model)

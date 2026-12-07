@@ -2,6 +2,12 @@
 
 const pct = (a, b) => (b === 0 ? null : (100 * a) / b);
 
+// Standard price of the model, USD per 1M tokens (SOURCES.md, Gemini API pricing, read 2026-12-06).
+// The official run was on the free tier (billed 0); this converts its tokens to what they would cost.
+export const STANDARD_USD_PER_M = { in: 0.3, out: 2.5 };
+export const standardUsd = (inTok, outTok) =>
+  (inTok * STANDARD_USD_PER_M.in + outTok * STANDARD_USD_PER_M.out) / 1e6;
+
 export function median(xs) {
   const v = xs.filter((x) => x !== null && Number.isFinite(x)).sort((a, b) => a - b);
   if (v.length === 0) return null;
@@ -34,6 +40,8 @@ export function runMetrics(records) {
     agentOutTokPerPr: records.reduce((s, r) => s + (r.agent.outTok ?? 0), 0) / (records.length || 1),
     agentUsdPerPr: records.reduce((s, r) => s + r.agent.usd, 0) / (records.length || 1),
     agentUsdTotal: records.reduce((s, r) => s + r.agent.usd, 0),
+    agentUsdStandardPerPr:
+      records.reduce((s, r) => s + standardUsd(r.agent.inTok ?? 0, r.agent.outTok ?? 0), 0) / (records.length || 1),
   };
 }
 
@@ -70,13 +78,14 @@ const LABELS = {
   agentOutTokPerPr: ['Agent output tokens per PR (mean)', 'tokens'],
   agentUsdPerPr: ['Agent cost per PR (mean)', 'USD'],
   agentUsdTotal: ['Agent cost per run (all PRs)', 'USD'],
+  agentUsdStandardPerPr: ['Agent cost per PR at the Standard price (mean, converted)', 'USD'],
 };
 
 const fmt = (x, unit) =>
   x === null || x === undefined
     ? '–'
     : unit === 'USD'
-      ? x.toFixed(4)
+      ? x.toFixed(5)
       : Number.isInteger(x)
         ? String(x)
         : x.toFixed(1);

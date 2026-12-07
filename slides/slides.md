@@ -100,7 +100,7 @@ layout: two-cols-header
 
 ### The tests check
 
-- One pending violation → 409 ✓ · unsure: no test ✗
+- Pending violation → 409 ✓ · unsure: no test ✗
 - A TA of another class gets 404 ✓ · a student of another class: no test ✗
 - type and status ✓ · title: no test ✗
 
@@ -277,7 +277,7 @@ title: The measurement
 
 <span class="dim">$</span> npm run measure -- --replay   <span class="dim"># no key, no cost: re-scores the recorded replies</span></pre>
 
-Lines copied from the official run log (`results/run-1/`). Every raw model reply is in `results/raw/`.
+Verdicts from the official run 1 (`results/run-1/b01.json` … `c04.json`), in the format `npm run measure` prints. Every raw model reply is in `results/raw/`.
 
 <!--
 [Duy · ~45s] Demo lệnh đo (hoặc mở results/run-1/). b12, b20: test xanh nhưng AI chặn. b14: AI bỏ sót. c04: PR sạch, cả hai cho qua. Bản chính thức 30 PR × 5 lần, mọi câu trả lời được lưu.
