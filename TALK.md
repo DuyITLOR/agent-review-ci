@@ -42,7 +42,7 @@ Em chào thầy và các bạn. Nhóm em gồm Nguyễn Thành Dâng, Lê Nhựt
 
 ### Slide 2 · Câu hỏi (Dâng, 0:20)
 *Trên slide (trang 2/15): “1. The question”*
-Câu hỏi của nhóm: CI đã có lint, unit test và contract test, gắn thêm một bước AI review có đáng không? Nhóm đo ba thứ: AI chặn được bao nhiêu phần trăm bug mà test bỏ sót, chặn nhầm bao nhiêu phần trăm PR sạch, và mỗi PR tốn thêm bao nhiêu giây, bao nhiêu tiền. Baseline là đúng CI đó, không có AI.
+Câu hỏi của nhóm: CI đã có lint, unit test và contract test, gắn thêm một bước AI review thì nó chặn được bao nhiêu phần trăm bug mà test bỏ sót? Đi kèm là cái giá: chặn nhầm bao nhiêu phần trăm PR sạch, và mỗi PR tốn thêm bao nhiêu giây, bao nhiêu tiền. Baseline là đúng CI đó, không có AI.
 
 ### Slide 3 · Vì sao hỏi (Dâng, 0:40)
 *Trên slide (trang 3/15): “1. Why ask: tests only check what someone wrote a test for”*

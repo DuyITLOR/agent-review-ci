@@ -47,29 +47,29 @@ title: The question
 
 <TheoryItem title="Research question">
 
-Is an LLM reviewer worth adding to a CI gate that **already runs lint, unit and contract tests**? <br />
+Added to a CI gate that **already runs lint, unit and contract tests**, what share of the seeded bugs **the tests miss** does an LLM reviewer block? <br />
 Baseline: the same gate without the reviewer.
 
 </TheoryItem>
 
 <div class="grid grid-cols-3 gap-4 mt-4">
-<TheoryItem title="Catch">
+<TheoryItem title="The metric: catch">
 
-How many seeded bugs **that the tests miss** does it block?
-
-<span class="hl">% of 10</span>
-
-</TheoryItem>
-<TheoryItem title="False alarm">
-
-How many **clean PRs** does it wrongly block?
+Seeded bugs **that the tests miss**, blocked on the right line
 
 <span class="hl">% of 10</span>
 
 </TheoryItem>
-<TheoryItem title="Cost">
+<TheoryItem title="Its price: false alarms">
 
-What does it add to **every PR**?
+**Clean PRs** it wrongly blocks
+
+<span class="hl">% of 10</span>
+
+</TheoryItem>
+<TheoryItem title="Its price: time, money">
+
+What it adds to **every PR**
 
 <span class="hl">seconds and USD</span>
 
@@ -77,7 +77,7 @@ What does it add to **every PR**?
 </div>
 
 <!--
-[Dâng · ~25s] Câu hỏi của nhóm: CI đã có lint và test, thì gắn thêm AI review có đáng không? Đo ba thứ: % bug test bỏ sót mà AI chặn, % PR sạch bị chặn nhầm, và giây + tiền mỗi PR. Baseline là cùng CI nhưng không có AI.
+[Dâng · ~20s] Câu hỏi: CI đã có lint và test, gắn thêm AI review thì nó chặn được bao nhiêu % bug mà test bỏ sót? Đi kèm là cái giá: % PR sạch bị chặn nhầm, giây và tiền mỗi PR. Baseline là cùng CI, không có AI.
 -->
 
 ---
