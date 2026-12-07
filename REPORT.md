@@ -89,7 +89,7 @@ change.** On this app it turned a gate that let half the seeded bugs through int
 - **The rule is not in what it reads.** For all three misses the rule was not in the contract,
   and the evidence was outside the changed lines; the prompt names only a general class. Feed it the contracts and
   schema that matter, or write the test: a test for `b02`, `b14` and `b16` is cheaper than hoping
-  a model infers an unwritten rule.
+  a model infers a rule it is not shown.
 - **Instead of tests.** A second reader, not a replacement: it still missed some bugs tests catch.
 - **Large diffs or a vague contract.** Ours are a few lines against a one-page contract. Start in
   warn mode (`REVIEWER_MODE=warn`) and count false alarms before making it block.
