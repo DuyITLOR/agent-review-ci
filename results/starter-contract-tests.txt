@@ -1,0 +1,90 @@
+# Our strict contract tests (app/test/contract/) run against the ORIGINAL starter code
+# (fithcmus/awad-quality-gate-starter @ fedc13d, src/ only). Reproduce:
+#   git clone https://github.com/fithcmus/awad-quality-gate-starter s && git -C s checkout fedc13d
+#   cp -R app mix && rm -rf mix/src && cp -R s/src mix/src && (cd mix && npm run contract)
+# Recorded 2026-12-07T06:27Z, Node v22.23.1.
+
+
+> awad-quality-gate-starter@1.0.0 contract
+> node --test --test-reporter=spec "test/contract/**/*.test.js"
+
+(node:10201) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ no token is 401 and publishes nothing (18.588833ms)
+✔ a lab that does not exist is 404 (4.103292ms)
+✔ an unknown token is 401 and publishes nothing (3.277ms)
+✖ a student of the class is 403 and publishes nothing (6.40475ms)
+✖ a TA of another class gets the same 404 as a missing lab, and publishes nothing (5.233667ms)
+✖ it refuses while reviews are pending (2.750708ms)
+✔ the TA of the class publishes a lab with no pending review (4.135875ms)
+✔ an admin may publish (6.703959ms)
+✔ publishing again is safe and does not move the time (1107.949875ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1233.736042
+
+✖ failing tests:
+
+test at test/contract/publish.contract.test.js:37:1
+✖ a student of the class is 403 and publishes nothing (6.40475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2026-12-07 06:27:24'
+  - null
+  
+      at TestContext.<anonymous> (file://<mix>/test/contract/publish.contract.test.js:39:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-12-07 06:27:24',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/contract/publish.contract.test.js:42:1
+✖ a TA of another class gets the same 404 as a missing lab, and publishes nothing (5.233667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2026-12-07 06:27:24'
+  - null
+  
+      at TestContext.<anonymous> (file://<mix>/test/contract/publish.contract.test.js:47:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-12-07 06:27:24',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/contract/publish.contract.test.js:50:1
+✖ it refuses while reviews are pending (2.750708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at assertProblem (file://<mix>/test/contract/publish.contract.test.js:16:10)
+      at TestContext.<anonymous> (file://<mix>/test/contract/publish.contract.test.js:52:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

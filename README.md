@@ -28,7 +28,7 @@ You need Node 22.13+ and Git.
 git clone https://github.com/DuyITLOR/agent-review-ci.git
 cd agent-review-ci
 npm run setup                 # npm ci inside app/
-npm run verify-corpus         # clean app green; each patch applies; tests catch what the manifest says;
+npm run verify-corpus         # ≈1 min: clean app green; each patch applies; tests catch what the manifest says;
                               # every bug the tests miss is shown real by its probe
 npm run measure -- --replay   # recompute every number from the recorded replies: no key, no cost
 ```
