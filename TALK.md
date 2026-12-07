@@ -39,19 +39,19 @@ Lời nói đầy đủ cho từng slide, khớp với `slides.pdf`. Phần tron
 
 ### Slide 1 · Bìa (Dâng, 0:15)
 *Trên slide (trang 1/14): “Does an LLM reviewer catch the bugs our tests miss?”*
-Em chào thầy và các bạn. Nhóm em gồm Nguyễn Thành Dâng, Lê Nhựt Duy và Trương Thành Đạt. Topic F3: Agent code review in CI, tức là cho AI review code ngay trong CI.
+Em chào thầy và các bạn. Nhóm em có ba người: Nguyễn Thành Dâng, Lê Nhựt Duy và Trương Thành Đạt. Nhóm em làm topic F3, Agent code review in CI. Nói gọn là cho AI đọc code ngay trong CI.
 
 ### Slide 2 · Câu hỏi (Dâng, 0:20)
 *Trên slide (trang 2/14): “1. The question”*
-Câu hỏi của nhóm: CI đã có lint, unit test và contract test, gắn thêm một bước AI review thì nó chặn được bao nhiêu phần trăm bug mà test bỏ sót? Đi kèm là cái giá: chặn nhầm bao nhiêu phần trăm PR sạch, và mỗi PR tốn thêm bao nhiêu giây, bao nhiêu tiền. Baseline là đúng CI đó, không có AI.
+Nhóm em muốn trả lời một câu. CI đã có lint, unit test và contract test rồi, giờ gắn thêm một bước AI review thì nó chặn được bao nhiêu phần trăm bug mà test để lọt? Chặn được thôi thì chưa đủ, còn phải tính cái giá. Nó chặn nhầm bao nhiêu phần trăm PR sạch, mỗi PR phải chờ thêm mấy giây, tốn thêm bao nhiêu tiền. Để so sánh, baseline là đúng CI đó nhưng không có AI.
 
 ### Slide 3 · Vì sao hỏi (Dâng, 0:40)
 *Trên slide (trang 3/14): “1. Why ask: tests only check what someone wrote a test for”*
-Ví dụ với app chấm lab ở Session 7. Contract ghi: còn bài vi phạm, hoặc bài AI không chắc, mà TA chưa xem thì không được publish điểm. Nhưng test chỉ thử trường hợp bài vi phạm; bài không chắc thì không có test nào. Nếu ai đó sửa code và quên bài không chắc, test vẫn xanh, PR được merge, và TA publish điểm sai mà không rút lại được. Luật có ghi mà không có test: đó là chỗ hở, và slide có ba chỗ như vậy. Câu hỏi là AI đọc PR và đối chiếu contract có bắt được không.
+Đã có test rồi thì cần AI làm gì? Vì test chỉ kiểm những gì có người nghĩ ra để viết test. Lấy app chấm lab ở Session 7. Contract ghi: còn bài vi phạm, hoặc bài AI không chắc, mà TA chưa xem thì không được publish điểm. Test thì chỉ thử bài vi phạm, quên bài không chắc. Giờ có người sửa đúng một dòng, bỏ mất bài không chắc. Test vẫn xanh, người review cũng khó thấy vì chỉ khác một chữ. PR được merge, sinh viên nhận điểm sai, và không rút lại được. Muốn chặn bằng test thì phải có người nghĩ ra trường hợp đó trước, mà thường chỉ nghĩ ra sau khi bug xảy ra. Slide này có ba chỗ hở như vậy. AI thì đọc được contract, và đọc mọi PR. Vậy nó có bắt được mấy bug này trước khi merge không?
 
 ### Slide 4 · Một thay đổi (Dâng, 0:25)
 *Trên slide (trang 4/14): “2. Method: baseline and change differ in exactly one step”*
-Hai phiên bản chỉ khác đúng một bước. Baseline chạy `npm run check`: ESLint, Prettier, 5 unit test và 9 contract test. Phiên bản có AI chạy y vậy, cộng một lần gọi model: đưa diff và contract vào, nhận JSON chặn hay không kèm dòng lỗi. Mọi thứ khác giữ nguyên: cùng app, 30 PR, prompt, model Gemini 3.5 Flash-Lite, temperature 0, cùng máy. Mời Duy.
+Vậy nhóm em đo bằng cách nào? Nhóm em so hai bản CI. Bản thứ nhất là baseline, tức CI bình thường: chạy `npm run check`, gồm lint, 5 unit test và 9 contract test. Bản thứ hai y hệt, chỉ thêm đúng một bước: đưa diff của PR và contract cho AI đọc, AI trả lời có chặn PR không và lỗi ở dòng nào. AI chỉ được chặn khi thấy một trong 7 loại bug đã liệt kê, không chắc thì phải cho qua. Ngoài bước đó, mọi thứ giữ nguyên: cùng app, cùng 30 PR, cùng prompt, cùng model Gemini 3.5 Flash-Lite, temperature 0 để câu trả lời ổn định, chạy trên cùng một máy. Nhờ vậy, hai bản khác nhau bao nhiêu thì đó đúng là phần AI thêm vào. Hệ thống được dựng ra sao thì mời Duy.
 
 ### Slide 5 · Hệ thống được dựng ra sao (Duy, 0:25)
 *Trên slide (trang 5/14): “2. Method: how the agent review is built”*
