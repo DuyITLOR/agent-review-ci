@@ -10,10 +10,9 @@ SEMINAR F3 · CSC13114 Advanced Web Application Development · 23KTPM1 · HK1 20
 | 23127334 | Nguyễn Thành Dâng | [ThanhDang-Vn](https://github.com/ThanhDang-Vn) | slides 1–4 (cover, question, why ask, setup) |
 | 23127344 | Trương Thành Đạt | [trwng-thdat](https://github.com/trwng-thdat) | slides 9–11 (headline, numbers, cost) |
 
-**Question.** When an LLM reviewer is added to a CI gate that already runs lint, unit and
-contract tests, how many seeded contract-breaking bugs that the tests miss does it block (%),
-how many clean PRs does it wrongly block (%), and what does it add per PR in time (s) and
-cost (USD)?
+**Question.** Is an LLM reviewer worth adding to a CI gate that already runs lint, unit and
+contract tests? On 30 seeded PRs: what share of the bugs the tests miss does it block (%), and at
+what cost in false alarms on clean PRs (%), seconds and USD per PR?
 
 - **Baseline:** the gate is `npm run check` in `app/` (lint, format, unit, contract tests).
 - **Change:** the same gate plus one LLM review step (`reviewer/`), with one fixed model and prompt.

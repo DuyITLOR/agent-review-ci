@@ -74,7 +74,7 @@ Cảm ơn Duy. Trong 10 bug test bỏ sót, AI chặn đúng dòng 7 bug, 70%. C
 
 ### Slide 10 · Bảng số liệu (Đạt, 0:30)
 *Trên slide (trang 10/15): “3. What each gate caught (median of 5 runs)”*
-Chỉ có test, CI bắt 10 trên 20 bug; thêm AI lên 17 trên 20. Tính riêng AI trên cả 20 bug thì dao động 15 đến 17. Báo nhầm 0, không finding nào bịa. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, cũng không nằm trong các dòng bị sửa. Nhóm đoán AI bắt 2 đến 4 bug, thực tế 7.
+Chỉ có test, CI bắt 10 trên 20 bug; thêm AI lên 17 trên 20. Tính riêng AI trên cả 20 bug thì dao động 15 đến 17. Báo nhầm 0, không finding nào bịa. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, và bằng chứng nằm ngoài các dòng bị sửa, ví dụ lỗi 500 của b02 đến từ ràng buộc trong database. Nhóm đoán AI bắt 2 đến 4 bug, thực tế 7.
 
 ### Slide 11 · Chi phí (Đạt, 0:30)
 *Trên slide (trang 11/15): “3. What one PR pays for the extra reader”*
