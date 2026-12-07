@@ -92,22 +92,22 @@ layout: two-cols-header
 
 ### The contract says (publish.md)
 
+- No publish while reviews are pending: a verdict of violation **or <span class="hl">unsure</span>** with no TA decision → 409. Publishing has no undo.
 - Anyone else, **including a student of another class**, gets <span class="hl">404</span>, the same as a missing lab.
-- Pending = a verdict of violation **or <span class="hl">unsure</span>** with no TA decision → 409.
 - Every error has type, <span class="hl">title</span> and status.
 
 ::right::
 
 ### The tests check
 
-- A TA of another class gets 404 ✓ · a student of another class: no test ✗
 - One pending violation → 409 ✓ · unsure: no test ✗
+- A TA of another class gets 404 ✓ · a student of another class: no test ✗
 - type and status ✓ · title: no test ✗
 
-<p class="mt-6! italic">Each gap is a bug in our corpus (b18, b12, b17) that still goes green. Can a reviewer that reads the diff and the contract close that gap?</p>
+<p class="mt-6! italic">Each gap is a bug in our corpus (b12, b18, b17) that still goes green. Can a reviewer that reads the diff and the contract close that gap?</p>
 
 <!--
-[A · ~30s] Test chỉ kiểm những gì người viết test nghĩ tới. Contract nói sinh viên lớp khác phải nhận 404, nhưng test chỉ kiểm TA lớp khác. PR trả 403 cho mọi sinh viên (b18) vẫn xanh.
+[A · ~40s] App chấm lab Session 7: còn bài violation/unsure chưa xem thì không được publish (không rút lại được). Test chỉ thử violation, quên unsure. PR quên unsure (b12) vẫn xanh → sinh viên nhận điểm sai. AI có phát hiện trước khi merge không?
 -->
 
 ---

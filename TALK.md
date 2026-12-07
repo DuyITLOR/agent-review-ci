@@ -13,7 +13,7 @@ English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
 |---|---|---|---|
 | 1 cover | A | 0:20 | Team, topic |
 | 2 question | A | 0:25 | The question |
-| 3 gap | A | 0:35 | Why tests leave a gap (example `b18`) |
+| 3 gap | A | 0:40 | Why tests leave a gap (example `b12`: unsure reviews forgotten, wrong grades published) |
 | 4 setup | A | 0:30 | Baseline vs change: one step |
 | 5 built | A | 0:30 | How the agent review is built: CI jobs, flow, setup, repo |
 | 6 corpus | A | 0:25 | 30 fake PRs |
@@ -26,7 +26,7 @@ English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
 | 13 recommend | C | 0:35 | When to add it, when not to rely on it |
 | 14 limits | C | 0:25 | What would change the result |
 | 15 rerun | C | 0:25 | Re-run without a key; closing line |
-| | | **7:50** | |
+| | | **7:55** | |
 
 Speakers: **A = Lê Nhựt Duy (23127178)**, **B = Nguyễn Thành Dâng (23127334)**, **C = Trương Thành Đạt (23127344)**.
 The talk opens with the question (slide 2) and ends with the recommendation and how to re-run it.
@@ -43,9 +43,9 @@ Em chào thầy và các bạn. Nhóm em gồm ba người: em là Lê Nhựt Du
 *Trên slide (trang 2/15): “1. The question”*
 Câu hỏi nhóm đặt ra là: một CI đã có lint, unit test và contract test rồi, thì gắn thêm một bước AI review có đáng không? Để trả lời, nhóm đo ba con số. Một: trong các bug mà test bỏ sót, AI chặn được bao nhiêu phần trăm. Hai: trong các PR sạch, AI chặn nhầm bao nhiêu phần trăm. Ba: mỗi PR tốn thêm bao nhiêu giây và bao nhiêu tiền. Baseline để so là đúng CI đó nhưng không có AI.
 
-### Slide 3 · Vì sao hỏi (Duy, 0:35)
+### Slide 3 · Vì sao hỏi (Duy, 0:40)
 *Trên slide (trang 3/15): “1. Why ask: tests only check what someone wrote a test for”*
-Để dễ hình dung, nhóm lấy luôn cái app chấm lab mà thầy cho làm ở buổi Session 7 vừa rồi. Trong app này, AI chấm bài nộp trước, TA xem lại, rồi bấm publish để công bố điểm. Contract của app ghi rõ: nếu một sinh viên lớp khác, ví dụ lớp 23KTPM2, mở lab của lớp mình, thì phải nhận lỗi 404, như thể lab đó không tồn tại, để người ngoài không biết lớp mình đang có lab gì. Nhưng test chỉ kiểm trường hợp TA lớp khác, quên mất sinh viên lớp khác. Vậy nếu có bạn sửa code thành trả về 403, tức là "lab có đó nhưng bạn không được vào", thì vô tình làm lộ lab, mà CI vẫn xanh vì không test nào bắt. Trên slide là ba chỗ hở như vậy. Câu hỏi là: cho AI đọc code thay đổi và contract, nó có bắt được không?
+Để dễ hình dung, nhóm lấy luôn app chấm lab ở buổi Session 7 vừa rồi. Quy trình của app là: AI chấm bài trước; bài nào AI thấy vi phạm, hoặc không chắc, thì TA phải xem lại; xem xong hết TA mới được bấm publish để công bố điểm, và đã publish thì không rút lại được. Contract ghi rõ luật đó: còn bài vi phạm hoặc bài không chắc chưa xem thì không cho publish. Nhưng test chỉ thử trường hợp còn bài vi phạm; không ai viết test cho bài không chắc. Giả sử có bạn sửa code và lỡ quên mất bài không chắc. Test vẫn xanh, PR được merge. Kết quả: TA bấm publish khi còn mấy bài chưa ai xem, sinh viên nhận điểm sai, mà không sửa lại được. Đó là chỗ hở: luật có ghi, nhưng không có test. Trên slide có ba chỗ hở như vậy. Vậy nếu thêm một bước cho AI đọc PR và đối chiếu với contract, nó có phát hiện được lỗi này trước khi merge không?
 
 ### Slide 4 · Một thay đổi (Duy, 0:30)
 *Trên slide (trang 4/15): “2. Method: baseline and change differ in exactly one step”*
