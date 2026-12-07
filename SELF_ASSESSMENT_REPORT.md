@@ -14,7 +14,7 @@ is up. The total here is the number in the zip's file name.
 | 3 | Findings and recommendation | 20 | 18 | `REPORT.md` § 3 Results (10/20 → 17/20, 0/10 false alarms), cost (+3.7 s, 1242/62 tokens, 0 USD billed, 0.00053 USD at Standard), § 4 Recommendation incl. when not to use it, § 5 Limits (prompt written knowing the corpus, so 7/10 is an upper bound; one call, not an agent; one model; cost a lower bound if thinking tokens are not in `completion_tokens`). § 3 explains each miss against both the contract and the prompt's classes. |
 | 4 | The talk | 15 | 13 | `TALK.md` link; planned marks: 0:00 question (slides 1–4, Dâng) · 2:55 measurement running, replay in a terminal (slide 8, Duy) · 3:45 headline 7/10, 4:05 the table with spread (slides 9–10, Đạt) · 5:05 the reviewer on real PRs (slide 12) · 5:50 recommendation (slide 13). Planned 7:00, all three speak. |
 | 5 | Sources and facts | 10 | 10 | `SOURCES.md` (9 official sources, each with the date read; all re-checked 2026-12-07) and `REPORT.md` § 6, which repeats the key facts with links and dates. |
-| 6 | AI-LOG.md | 10 | 10 | `AI-LOG.md` § Changed / Rejected: 10 entries, including a wrong diagnosis (#3, "a proxy blocks GitHub Models"; it was retired) and a wrong fact about our own contract on a slide (#8), each with how it was caught; one entry per member (#8–#10). |
+| 6 | AI-LOG.md | 10 | 10 | `AI-LOG.md` § Changed / Rejected: 12 entries, 4 per member (owner column), including a wrong diagnosis (#3, "a proxy blocks GitHub Models"; it was retired) and a wrong fact about our own contract on a slide (#8), each with how it was caught. |
 | | **Total** | 100 | **95** | |
 
 ## What we did not manage
