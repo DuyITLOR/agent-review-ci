@@ -65,7 +65,7 @@ Cảm ơn Duy. Mỗi PR, mỗi lần chạy đều qua bốn bước: áp patch 
 
 ### Slide 8 · Demo (Dâng, 0:45)
 *Trên slide (trang 8/15): “3. One command, five runs, every reply recorded”*
-[Quay màn hình terminal ở thư mục repo, chữ to.] Đây là lệnh đo, chỉ một lệnh. Em chạy bản replay cho 3 PR: [gõ `npm run measure -- --replay --only b20,b14,c01 --runs 1`, chờ khoảng 7 giây.] Script copy app, áp patch và chạy test thật; còn câu trả lời của AI thì đọc lại từ lần chạy chính thức đã lưu, nên không cần API key. Các bạn để ý: b20 là lỗi SQL injection, test vẫn xanh, nhưng AI chặn. b14 thì test xanh, AI cũng cho qua, tức là bug này lọt cả hai. c01 là PR sạch, cả hai đều cho qua. [Mở `results/raw/run-1/b20.json`.] Đây là câu trả lời gốc của AI cho b20: trích đúng dòng nối chuỗi SQL, kèm lý do. Bản chính thức chạy đủ 30 PR, lặp 5 lần, và ai cũng chạy lại được như vừa rồi.
+[Quay màn hình terminal ở thư mục repo, chữ to.] Đây là lệnh đo, chỉ một lệnh. Em chạy bản replay cho 3 PR: [gõ `cd agent-review-ci` rồi `npm run measure -- --replay --only b20,b14,c01 --runs 1`, chờ khoảng 7 giây.] Script copy app, áp patch và chạy test thật; còn câu trả lời của AI thì đọc lại từ lần chạy chính thức đã lưu, nên không cần API key. Các bạn để ý: b20 là lỗi SQL injection, test vẫn xanh, nhưng AI chặn. b14 thì test xanh, AI cũng cho qua, tức là bug này lọt cả hai. c01 là PR sạch, cả hai đều cho qua. [Mở `results/raw/run-1/b20.json`.] Đây là câu trả lời gốc của AI cho b20: trích đúng dòng nối chuỗi SQL, kèm lý do. Bản chính thức chạy đủ 30 PR, lặp 5 lần, và ai cũng chạy lại được như vừa rồi.
 
 ### Slide 9 · Kết quả chính (Dâng, 0:35)
 *Trên slide (trang 9/15): “7 / 10”*
@@ -117,7 +117,14 @@ measurement (17/20 bugs blocked, 0/10 clean PRs blocked); the reported numbers s
 ## Demo cue sheet (slide 8)
 
 1. Terminal at the repo root, large font. No `.env` needed; never show it on screen.
-2. `npm run measure -- --replay --only b20,b14,c01 --runs 1` (about 7 s). It applies each patch,
+2. Copy and run (about 7 s). `cd` into the folder you cloned the repo into first:
+
+   ```bash
+   cd agent-review-ci
+   npm run measure -- --replay --only b20,b14,c01 --runs 1
+   ```
+
+   It applies each patch,
    runs the tests for real and re-scores the recorded replies. Output goes to `results/replay/`,
    so the official results are untouched; delete that folder after recording.
 3. Point at: `b20 … tests:green agent:caught`, `b14 … agent:missed`, `c01 … agent:ok`.
