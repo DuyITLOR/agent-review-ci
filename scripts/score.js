@@ -15,7 +15,11 @@ export function diffLines(diff) {
 }
 
 // A finding's quote matches a line if one contains the other (models trim or shorten lines).
-const matches = (quote, line) => quote.length >= 6 && (line.includes(quote) || quote.includes(line));
+// Both sides must be at least 6 characters, so a short diff line such as `),` or `}` inside a
+// long quote does not count as a match.
+const MIN = 6;
+const matches = (quote, line) =>
+  quote.length >= MIN && (line.includes(quote) || (line.length >= MIN && quote.includes(line)));
 
 // on target: quotes a line the patch adds or removes.
 // invented:  quotes nothing that is in the diff at all.

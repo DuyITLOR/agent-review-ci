@@ -7,10 +7,10 @@ https://github.com/DuyITLOR/agent-review-ci
 
 ## 1. Question
 
-> **Is an LLM reviewer worth adding to a CI gate that already runs lint, unit and contract tests?
-> On 30 seeded PRs: what share of the bugs the tests miss does it block (%), and at what cost in
-> false alarms on clean PRs (%), seconds and USD per PR? Baseline: the same gate without the
-> reviewer.**
+> **When an LLM reviewer is added to a CI gate that already runs lint, unit and contract tests,
+> what share of the seeded bugs the tests miss does it block (%)?** Baseline: the same gate
+> without the reviewer. Its price is reported beside it: false alarms on clean PRs (%), and the
+> seconds and USD it adds per PR.
 
 ## 2. Setup
 
@@ -24,7 +24,7 @@ https://github.com/DuyITLOR/agent-review-ci
 | **Runs** | `npm run measure`: 5 runs × 30 PRs. Each PR: copy the app to a temp dir, apply the patch, run the gate, then call the reviewer. Every reply is saved in `results/raw/` |
 
 **Scoring (code, not an LLM judge, `scripts/score.js`).** **Caught** = the reviewer blocks *and*
-quotes a line the patch adds or removes; blocking while quoting other lines is "wrong line".
+quotes a line the patch adds or removes (both ≥ 6 characters; `results/rescore-strict-match.md`); blocking while quoting other lines is "wrong line".
 Blocking a clean PR is a **false alarm**; a quote not in the diff is **invented**; invalid JSON
 does not block and is counted. The gate is deterministic, so the five runs measure the reviewer's spread.
 `predictions.md` was committed before the official run (`3ad4fc7`).
@@ -63,7 +63,7 @@ database CHECK then throws a 500), `b14` (enrolled students can read the review 
 b14: class 1; b16: class 6), and the evidence is outside the changed lines: the 500 comes from a
 CHECK in `db.js` (the diff shows the check loosened, not the 500), the queue rule is a comment on
 `app.js` line 9, the grading rule a comment just outside the `grades.js` hunk. The 7 it caught
-show in the changed lines and the contract: a removed check, a wrong count, SQL built from the token.
+show in the changed lines and the contract: a removed check, a wrong count, SQL from the token.
 
 **Spread.** On bugs the tests catch, the reviewer wavered: `b08` and `b11` were missed once each,
 and in run 4 it blocked `b01` but quoted an unchanged line ("wrong line"). Hence 15–17 of all 20,
@@ -91,8 +91,7 @@ change.** On this app it turned a gate that let half the seeded bugs through int
   schema that matter, or write the test: a test for `b02`, `b14` and `b16` is cheaper than hoping
   a model infers a rule it is not shown.
 - **Instead of tests.** A second reader, not a replacement: it still missed some bugs tests catch.
-- **Large diffs or a vague contract.** Ours are a few lines against a one-page contract. Start in
-  warn mode (`REVIEWER_MODE=warn`) and count false alarms before making it block.
+- **Large diffs or a vague contract.** Start in warn mode and count false alarms first.
 
 ## 5. Limits and what would change the result
 
@@ -114,4 +113,4 @@ run may give 6/10 or 8/10 even though our 5 runs agreed; report the `--replay` n
 All in `SOURCES.md`, read 2026-12-06, re-checked 2026-12-07: `gemini-3.5-flash-lite` is Stable ([models](https://aistudio.google.com/docs/models)); USD 0.30 / 2.50 per 1M
 input / output tokens, thinking billed as output ([pricing](https://aistudio.google.com/docs/pricing)); rate limits per project
 ([rate limits](https://aistudio.google.com/docs/rate-limits)); GitHub Models retired 2026-07-30 ([changelog](https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/)); `checkout`
-v7.0.1, `setup-node` v7.2.0, Node `--env-file-if-exists` since v22.9.0; the starter at `fedc13d`.
+v7.0.1, `setup-node` v7.2.0; the rest in `SOURCES.md`.
