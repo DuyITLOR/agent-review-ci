@@ -1,0 +1,6 @@
+# Machine used for the official run (results/run-1 … run-5) and the replay checks.
+# Recorded on 2026-12-07, after the run, on the same machine; measure.js did not log it.
+cpu: Apple M2 Pro
+os: macOS 26.1 (Darwin 25.1.0)
+node: v22.23.1
+npm: 10.9.8

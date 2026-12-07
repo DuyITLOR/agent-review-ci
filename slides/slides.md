@@ -321,12 +321,12 @@ title: The numbers
 
 <TheoryItem title="Never caught (0 of 5 runs)">
 
-**b02** any decision → 500 · **b14** students read the queue · **b16** unsure deducts marks: the rule is <span class="hl">in neither the contract nor the changed lines</span>.
+**b02** any decision → 500 · **b14** students read the queue · **b16** unsure deducts marks: <span class="hl">no rule in the contract, the evidence outside the changed lines</span>.
 
 </TheoryItem>
 
 <!--
-[Đạt · ~35s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, cũng không nằm trong các dòng bị sửa. Nhóm đoán 2–4, thực tế 7.
+[Đạt · ~35s] Gate từ 10/20 lên 17/20. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, và bằng chứng nằm ngoài các dòng bị sửa. Nhóm đoán 2–4, thực tế 7.
 -->
 
 ---
