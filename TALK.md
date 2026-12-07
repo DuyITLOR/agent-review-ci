@@ -18,7 +18,7 @@ English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
 | 5 built | A | 0:30 | How the agent review is built: CI jobs, flow, setup, repo |
 | 6 corpus | A | 0:25 | 30 fake PRs |
 | 7 scoring | B | 0:35 | What counts as caught, false alarm, invented |
-| 8 run | B | 0:45 | Demo: `npm run measure -- --only b20,b14,c01 --runs 1`, or the log |
+| 8 run | B | 0:45 | Demo (screen recording): `npm run measure -- --replay --only b20,b14,c01 --runs 1` |
 | 9 headline | B | 0:35 | 7/10, 0 false alarms |
 | 10 breakdown | B | 0:35 | What it never caught, and why |
 | 11 cost | C | 0:30 | 3.7 s, about USD 0.0005 per PR |
@@ -65,7 +65,7 @@ Cảm ơn Duy. Mỗi PR, mỗi lần chạy đều qua bốn bước: áp patch 
 
 ### Slide 8 · Demo (Dâng, 0:45)
 *Trên slide (trang 8/15): “3. One command, five runs, every reply recorded”*
-Đây là lệnh đo, chỉ một lệnh: `npm run measure`. [Chạy `npm run measure -- --only b20,b14,c01 --runs 1` trong bản clone nháp, hoặc mở `results/run-1/`.] Em chạy thử 3 PR cho nhanh. Script copy app, áp patch, chạy test rồi gọi AI. Các bạn để ý dòng b20: đây là lỗi SQL injection, test vẫn xanh, nhưng AI chặn và trích đúng dòng nối chuỗi SQL. Dòng b14: test xanh, AI cũng cho qua, tức là bug này lọt cả hai. Dòng c01 là PR sạch, cả test lẫn AI đều cho qua, đúng như mong đợi. [Mở `results/raw/run-1/b20.json`.] Mỗi câu trả lời của model đều được lưu nguyên văn; đây là câu trả lời cho b20, có dòng code bị trích và lý do. Bản chính thức chạy đủ 30 PR, lặp 5 lần. Vì mọi câu trả lời đã được lưu, ai cũng chạy được `npm run measure -- --replay` để chấm lại, không cần API key, không tốn tiền.
+[Quay màn hình terminal ở thư mục repo, chữ to.] Đây là lệnh đo, chỉ một lệnh. Em chạy bản replay cho 3 PR: [gõ `npm run measure -- --replay --only b20,b14,c01 --runs 1`, chờ khoảng 7 giây.] Script copy app, áp patch và chạy test thật; còn câu trả lời của AI thì đọc lại từ lần chạy chính thức đã lưu, nên không cần API key. Các bạn để ý: b20 là lỗi SQL injection, test vẫn xanh, nhưng AI chặn. b14 thì test xanh, AI cũng cho qua, tức là bug này lọt cả hai. c01 là PR sạch, cả hai đều cho qua. [Mở `results/raw/run-1/b20.json`.] Đây là câu trả lời gốc của AI cho b20: trích đúng dòng nối chuỗi SQL, kèm lý do. Bản chính thức chạy đủ 30 PR, lặp 5 lần, và ai cũng chạy lại được như vừa rồi.
 
 ### Slide 9 · Kết quả chính (Dâng, 0:35)
 *Trên slide (trang 9/15): “7 / 10”*
@@ -116,8 +116,9 @@ measurement (17/20 bugs blocked, 0/10 clean PRs blocked); the reported numbers s
 
 ## Demo cue sheet (slide 8)
 
-1. Terminal at the repo root, font large; `.env` already filled (never show it on screen).
-2. `npm run measure -- --only b20,b14,c01 --runs 1` (about 20 s). It writes to `results/`: run it
-   in a scratch clone so the official results stay untouched, or show `results/run-1/` instead.
-3. Point at the lines: `b20 … tests:green agent:caught`, `b14 … agent:missed`, `c01 … agent:ok`.
+1. Terminal at the repo root, large font. No `.env` needed; never show it on screen.
+2. `npm run measure -- --replay --only b20,b14,c01 --runs 1` (about 7 s). It applies each patch,
+   runs the tests for real and re-scores the recorded replies. Output goes to `results/replay/`,
+   so the official results are untouched; delete that folder after recording.
+3. Point at: `b20 … tests:green agent:caught`, `b14 … agent:missed`, `c01 … agent:ok`.
 4. Open `results/raw/run-1/b20.json` and show the quoted line.
