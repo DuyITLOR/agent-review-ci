@@ -1,8 +1,10 @@
 # Talk
 
-Recorded talk (at most 8 minutes, viewable by anyone with the link): **TODO: YouTube link**
+Recorded talk (7:51, unlisted, viewable by anyone with the link): **https://youtu.be/9IL26jHp9sU**
 
-Chapters: **TODO** after recording, e.g. 0:00 A (slides 1–4) · 1:40 B (slides 5–8, demo) · 3:45 C (slides 9–11) · 5:05 B (slides 12–15, GitHub demo, recommendation).
+Chapters (also in the video description): 0:00 the question and baseline, Dâng (slides 1–4; the question is on screen from 0:27) · 3:25 how it is built and scored, Duy (slides 5–7) · 4:56 the measurement running in a terminal, Duy (slide 8) · 5:43 headline 7/10, Đạt (slide 9) · 5:54 the table with spread (slide 10) · 6:17 cost (slide 11) · 6:38 the reviewer as a CI job on a real PR, Duy (slide 12) · 7:03 recommendation (slide 13) · 7:34 re-run without a key (slide 14).
+
+The four parts were recorded separately, joined, and played at 1.5× with long pauses shortened (pitch kept), so the times in the running order below are the planned ones at normal speed.
 
 The talk is spoken in **Vietnamese**, which the brief allows; the slides (`slides.pdf`) are in
 English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
@@ -18,18 +20,17 @@ English. Every number below is in `REPORT.md` §3 and `results/summary.md`.
 | 5 built | B | 0:25 | How the agent review is built: CI jobs, flow, setup, repo |
 | 6 corpus | B | 0:25 | 30 fake PRs |
 | 7 scoring | B | 0:25 | What counts as caught, false alarm, invented |
-| 8 run | B | 0:50 | Demo (screen recording): `npm run measure -- --replay --only b20,b14,c01 --runs 1` |
+| 8 run | B | 0:50 | Demo (screen recording): `npm run measure -- --replay --only b12,b20,c01 --runs 1` |
 | 9 headline | C | 0:20 | 7/10, 0 false alarms |
 | 10 breakdown | C | 0:30 | What it never caught, and why |
 | 11 cost | C | 0:30 | 3.7 s, about USD 0.0005 per PR |
-| 12 ci | B | 0:45 | Screen recording on GitHub: the 30 demo PRs, #24 caught, #18 missed, #25 clean |
+| 12 ci | B | 0:30 | The reviewer as a CI job; the PR #4 screenshot on the slide (b20 blocked on line 34) |
 | 13 recommend | B | 0:30 | When to add it, when not to rely on it |
-| 14 limits | B | 0:20 | What would change the result |
-| 15 rerun | B | 0:20 | Re-run without a key; closing line |
-| | | **7:00** | |
+| 14 rerun | B | 0:25 | Re-run without a key; closing line |
+| | | **6:30** | |
 
 Speakers: **A = Nguyễn Thành Dâng (23127334)**, **B = Lê Nhựt Duy (23127178)**, **C = Trương Thành Đạt (23127344)**.
-Dâng ≈ 1:40 · Duy ≈ 4:00 (both demos) · Đạt ≈ 1:20. Planned 7:00, leaving a minute of headroom under the 8-minute limit for the demo waits.
+Dâng ≈ 1:40 · Duy ≈ 3:30 (one terminal demo, slide 8) · Đạt ≈ 1:20. Planned 6:30, leaving over a minute of headroom under the 8-minute limit for the demo wait.
 The talk opens with the question (slide 2) and ends with the recommendation and how to re-run it.
 
 ## Script (Vietnamese)
@@ -37,83 +38,68 @@ The talk opens with the question (slide 2) and ends with the recommendation and 
 Lời nói đầy đủ cho từng slide, khớp với `slides.pdf`. Phần trong [ngoặc vuông] là thao tác, không đọc.
 
 ### Slide 1 · Bìa (Dâng, 0:15)
-*Trên slide (trang 1/15): “Does an LLM reviewer catch the bugs our tests miss?”*
+*Trên slide (trang 1/14): “Does an LLM reviewer catch the bugs our tests miss?”*
 Em chào thầy và các bạn. Nhóm em gồm Nguyễn Thành Dâng, Lê Nhựt Duy và Trương Thành Đạt. Topic F3: Agent code review in CI, tức là cho AI review code ngay trong CI.
 
 ### Slide 2 · Câu hỏi (Dâng, 0:20)
-*Trên slide (trang 2/15): “1. The question”*
+*Trên slide (trang 2/14): “1. The question”*
 Câu hỏi của nhóm: CI đã có lint, unit test và contract test, gắn thêm một bước AI review thì nó chặn được bao nhiêu phần trăm bug mà test bỏ sót? Đi kèm là cái giá: chặn nhầm bao nhiêu phần trăm PR sạch, và mỗi PR tốn thêm bao nhiêu giây, bao nhiêu tiền. Baseline là đúng CI đó, không có AI.
 
 ### Slide 3 · Vì sao hỏi (Dâng, 0:40)
-*Trên slide (trang 3/15): “1. Why ask: tests only check what someone wrote a test for”*
+*Trên slide (trang 3/14): “1. Why ask: tests only check what someone wrote a test for”*
 Ví dụ với app chấm lab ở Session 7. Contract ghi: còn bài vi phạm, hoặc bài AI không chắc, mà TA chưa xem thì không được publish điểm. Nhưng test chỉ thử trường hợp bài vi phạm; bài không chắc thì không có test nào. Nếu ai đó sửa code và quên bài không chắc, test vẫn xanh, PR được merge, và TA publish điểm sai mà không rút lại được. Luật có ghi mà không có test: đó là chỗ hở, và slide có ba chỗ như vậy. Câu hỏi là AI đọc PR và đối chiếu contract có bắt được không.
 
 ### Slide 4 · Một thay đổi (Dâng, 0:25)
-*Trên slide (trang 4/15): “2. Method: baseline and change differ in exactly one step”*
+*Trên slide (trang 4/14): “2. Method: baseline and change differ in exactly one step”*
 Hai phiên bản chỉ khác đúng một bước. Baseline chạy `npm run check`: ESLint, Prettier, 5 unit test và 9 contract test. Phiên bản có AI chạy y vậy, cộng một lần gọi model: đưa diff và contract vào, nhận JSON chặn hay không kèm dòng lỗi. Mọi thứ khác giữ nguyên: cùng app, 30 PR, prompt, model Gemini 3.5 Flash-Lite, temperature 0, cùng máy. Mời Duy.
 
 ### Slide 5 · Hệ thống được dựng ra sao (Duy, 0:25)
-*Trên slide (trang 5/15): “2. Method: how the agent review is built”*
-Cảm ơn Dâng. Mỗi PR, GitHub Actions chạy hai job. `gates` chạy test và bắt buộc phải xanh. `agent-review` lấy diff và contract, gọi Gemini với prompt cố định, rồi comment thẳng lên dòng lỗi trong PR. Setup chỉ cần một secret là API key và ba biến. Phần đo gọi lại đúng reviewer này.
+*Trên slide (trang 5/14): “2. Method: how the agent review is built”*
+Cảm ơn Dâng. Vậy hệ thống này chạy thế nào? Mỗi khi có PR, GitHub Actions sẽ chạy hai job. Job thứ nhất là `gates`: chạy toàn bộ test, và PR chỉ được merge khi job này xanh. Job thứ hai là `agent-review`: nó lấy diff của PR cùng file contract, gửi cho Gemini với một prompt cố định, rồi comment thẳng lên dòng code có lỗi. Muốn cài vào repo khác thì chỉ cần một API key và ba biến cấu hình. Phần đo em sắp trình bày cũng dùng lại đúng reviewer này.
 
 ### Slide 6 · Bộ 30 PR (Duy, 0:25)
-*Trên slide (trang 6/15): “2. Method: 30 fake pull requests against a clean app”*
-Dữ liệu là 30 PR giả trên một bản app sạch: 10 bug test bắt được, ví dụ trả 403 thay vì 404; 10 bug test bỏ sót, ví dụ SQL injection qua token; và 10 PR sạch, chỉ đổi tên hay refactor. Mỗi bug test bỏ sót có một probe: qua trên app sạch, fail trên app có bug, chứng minh đó là bug thật.
+*Trên slide (trang 6/14): “2. Method: 30 fake pull requests against a clean app”*
+Dữ liệu là 30 PR giả trên một bản app sạch: 10 bug test bắt được, ví dụ trả 403 thay vì 404; 10 bug test bỏ sót, ví dụ SQL injection qua token; và 10 PR sạch, chỉ đổi tên hay refactor.
 
 ### Slide 7 · Cách chạy và cách chấm (Duy, 0:25)
-*Trên slide (trang 7/15): “2. Method: every PR, every run, tests first, then the reviewer”*
+*Trên slide (trang 7/14): “2. Method: every PR, every run, tests first, then the reviewer”*
 Mỗi PR, mỗi lần chạy: áp patch vào bản copy mới, chạy test, cho AI đọc, ghi kết quả vào `results`. Chấm bằng code, không dùng AI chấm AI. Bắt được là AI chặn và trích đúng dòng PR sửa. Chặn PR sạch là báo nhầm. Trích dòng không có trong diff là bịa.
 
 ### Slide 8 · Demo (Duy, 0:50)
-*Trên slide (trang 8/15): “3. One command, five runs, every reply recorded”*
-[Quay màn hình terminal ở thư mục repo, chữ to.] Chỉ một lệnh đo. Em chạy bản replay cho 3 PR: [gõ `cd agent-review-ci` rồi `npm run measure -- --replay --only b20,b14,c01 --runs 1`, chờ khoảng 7 giây.] Test chạy thật; câu trả lời của AI đọc lại từ lần chạy chính thức, nên không cần key. b20 là SQL injection: test xanh, AI chặn. b14: test xanh, AI cũng cho qua, lọt cả hai. c01 là PR sạch, cả hai cho qua. [Mở `results/raw/run-1/b20.json`.] Đây là câu trả lời gốc: trích đúng dòng nối chuỗi SQL. Bản chính thức chạy 30 PR, 5 lần. Kết quả mời Đạt.
+*Trên slide (trang 8/14): “3. One command, five runs, every reply recorded”*
+Bây giờ em cho mọi người xem phép đo chạy thật. Với mỗi PR, script áp PR vào một bản copy của app, chạy test, cho AI đọc diff, rồi chấm xem AI có chặn đúng không, và tất cả chỉ cần một lệnh. [Gõ `cd agent-review-ci` rồi `npm run measure -- --replay --only b12,b20,c01 --runs 1`, chờ khoảng 7 giây.] Lệnh này chạy 3 PR, mỗi PR một lần. Chữ `--replay` nghĩa là test vẫn chạy thật, còn câu trả lời của AI lấy lại từ lần chạy chính thức, nên ai cũng chạy được mà không cần API key. [Chỉ 3 dòng đầu.] Mỗi dòng là một PR: chữ b là PR có bug, chữ c là PR sạch; `tests` cho biết test có phát hiện không, `agent` cho biết AI làm gì. b12 chính là lỗi Dâng vừa kể: bài "không chắc" bị quên, test vẫn xanh, nhưng AI chặn được. b20 là lỗi SQL injection: test cũng xanh, và AI cũng chặn. c01 là PR sạch, cả hai đều cho qua, AI không báo nhầm. Bảng bên dưới chỉ tính trên 3 PR này. Bản chính thức chạy đủ 30 PR, lặp 5 lần, và kết quả thì mời Đạt.
 
 ### Slide 9 · Kết quả chính (Đạt, 0:20)
-*Trên slide (trang 9/15): “7 / 10”*
-Cảm ơn Duy. Trong 10 bug test bỏ sót, AI chặn đúng dòng 7 bug, 70%. Cả 5 lần chạy đều đúng 7 bug đó. Và không PR sạch nào bị chặn nhầm.
+*Trên slide (trang 9/14): “7 / 10”*
+Cảm ơn Duy. Đó là 3 PR mẫu, còn trên cả 10 bug mà test bỏ sót, AI chặn đúng dòng 7 bug, tức 70%. Cả 5 lần chạy đều ra đúng 7 bug đó, và không PR sạch nào bị chặn nhầm.
 
 ### Slide 10 · Bảng số liệu (Đạt, 0:30)
-*Trên slide (trang 10/15): “3. What each gate caught (median of 5 runs)”*
+*Trên slide (trang 10/14): “3. What each gate caught (median of 5 runs)”*
 Chỉ có test, CI bắt 10 trên 20 bug; thêm AI lên 17 trên 20. Tính riêng AI trên cả 20 bug thì dao động 15 đến 17. Báo nhầm 0, không finding nào bịa. Ba bug AI không bao giờ bắt: b02, b14, b16. Luật của cả ba không có trong contract, và bằng chứng nằm ngoài các dòng bị sửa, ví dụ lỗi 500 của b02 đến từ ràng buộc trong database. Nhóm đoán AI bắt 2 đến 4 bug, thực tế 7.
 
 ### Slide 11 · Chi phí (Đạt, 0:30)
-*Trên slide (trang 11/15): “3. What one PR pays for the extra reader”*
+*Trên slide (trang 11/14): “3. What one PR pays for the extra reader”*
 Cái giá: test mất 2,3 giây mỗi PR, AI thêm 3,7 giây. Khoảng 1.242 token vào, 62 token ra. Free tier nên 0 đồng; theo giá Standard khoảng 0,0005 USD một PR, nửa đô cho 1.000 PR. Cái giá ẩn là công người khi báo nhầm, mà ở đây là 0. Mời Duy cho xem trên GitHub.
 
-### Slide 12 · Trong CI thật: quay màn hình GitHub (Duy, 0:45)
-*Trên slide (trang 12/15): “4. The same reviewer, as a CI job”. Mở slide 2 giây, rồi chuyển sang trình duyệt (xem "Screen recording cue sheet" bên dưới).*
-Cảm ơn Đạt. [Mở danh sách PR.] Nhóm mở 30 PR thật, mỗi patch một PR. [Mở PR #24, tab Checks.] PR này là SQL injection: `gates` xanh, chỉ `agent-review` chặn. [Tab Files changed.] AI comment lên dòng nối chuỗi SQL, ghi rõ luật nào. [Mở PR #18.] Đây là bug AI bỏ sót, đúng như số liệu. [Mở PR #25.] PR sạch: cả hai cho qua. API lỗi thì job cũng cho qua, không chặn nhầm.
+### Slide 12 · Trong CI thật (Duy, 0:30)
+*Trên slide (trang 12/14): “4. The same reviewer, as a CI job”. Nói theo slide, không chuyển màn hình.*
+Cảm ơn Đạt. Phần cuối là AI review khi chạy thật trên GitHub. Ví dụ ảnh bên phải: PR này sửa đoạn đăng nhập, nhét thẳng token vào câu SQL, tức là lỗi SQL injection. Job test vẫn xanh, nhưng AI để lại comment ngay dòng 34: “token bị chèn thẳng vào câu SQL mà không tham số hoá”, kèm luật trong contract bị vi phạm. Người review chỉ cần đọc comment là biết phải sửa chỗ nào.
 
 ### Slide 13 · Khuyến nghị (Duy, 0:30)
-*Trên slide (trang 13/15): “4. Recommendation”*
-Khuyến nghị: nên gắn AI review làm bước chặn, khi luật quan trọng đã viết ra và diff cho thấy thay đổi. Ở đây nó đưa gate từ 10 lên 17 trên 20, không báo nhầm, chưa tới 4 giây mỗi PR. Đừng trông vào nó khi luật không có trong những gì nó đọc, lúc đó hãy viết test. Đừng dùng thay test. Diff lớn hay contract mơ hồ thì chạy chế độ warn trước.
+*Trên slide (trang 13/14): “4. Recommendation”*
+Khuyến nghị: nên dùng AI review khi repo có contract và quy định viết rõ. Ở đây nó nâng số bug bị chặn từ 10 lên 17 trên 20, không chặn nhầm, chỉ thêm chưa tới 4 giây mỗi PR. Quy định nào không có trong contract thì AI không bắt được, chỗ đó vẫn phải viết test. AI chỉ bổ sung, không thay test.
 
-### Slide 14 · Giới hạn (Duy, 0:20)
-*Trên slide (trang 14/15): “4. Limits: what would change the result”*
-Giới hạn: bộ bug do nhóm tự viết trên một app nhỏ, và prompt được viết khi đã biết bộ bug, nên 7 trên 10 là mức cao nhất. Reviewer chỉ gọi model một lần, chưa phải agent đọc thêm file. Và chỉ một model.
+### Slide 14 · Chạy lại (Duy, 0:25)
+*Trên slide (trang 14/14): “4. Re-run it yourself, from a fresh clone, without a key”*
+Cuối cùng, ai cũng chạy lại được kết quả này. Clone repo về, chạy `npm run setup` để cài thư viện. `verify-corpus` kiểm tra bộ 30 PR có đúng như nhóm mô tả không. Còn `measure --replay` chạy lại toàn bộ phép đo, dùng lại câu trả lời AI đã lưu, nên không cần API key và không tốn tiền. Kết luận: AI review bắt được phần lớn bug mà test bỏ sót, gần như miễn phí, nhưng chỉ bắt được những gì nó được đọc. Em cảm ơn thầy và các bạn.
 
-### Slide 15 · Chạy lại (Duy, 0:20)
-*Trên slide (trang 15/15): “4. Re-run it yourself, from a fresh clone, without a key”*
-Ai cũng chạy lại được: clone repo, `npm run setup`, `npm run measure -- --replay`, không cần key. Kết luận: AI review bắt phần lớn bug test bỏ sót, gần như miễn phí, nhưng chỉ bắt được những gì nó được đọc. Em cảm ơn thầy và các bạn.
+## Real PRs on GitHub (backup for questions)
 
-## Screen recording cue sheet (slide 12)
-
-Open these tabs before recording; zoom the browser (Cmd +) so text is readable.
-
-| # | Page | Point at | ~Time |
-|---|---|---|---|
-| 1 | <https://github.com/DuyITLOR/agent-review-ci/pulls> | the ✓ / ✗ column of the 30 `Demo …` PRs | 6 s |
-| 2 | [PR #24](https://github.com/DuyITLOR/agent-review-ci/pull/24) (b20) → **Checks** | `gates` green, `agent-review` red | 8 s |
-| 3 | PR #24 → **Files changed** | the agent's comment under line 34 | 10 s |
-| 4 | [PR #18](https://github.com/DuyITLOR/agent-review-ci/pull/18) (b14) → Conversation | "✅ No blocking issue": the bug it misses | 8 s |
-| 5 | [PR #25](https://github.com/DuyITLOR/agent-review-ci/pull/25) (c01) | both checks green | 6 s |
-
-Optional, slide 5 (Duy, a 5-second glimpse): *Settings → Secrets and variables → Actions*, showing
-one secret and three variables. GitHub never shows a secret's value; never show `.env`.
-
-Demo PRs #5–#34 are one per corpus patch and are never merged. Their verdicts match the
-measurement (17/20 bugs blocked, 0/10 clean PRs blocked); the reported numbers still come from
-`results/`.
+Slide 12 is presented from the slide; no browser recording. If asked live, the demo PRs are
+#5–#34, one per corpus patch, never merged: e.g. [PR #24](https://github.com/DuyITLOR/agent-review-ci/pull/24)
+(b20, blocked on line 34), [PR #18](https://github.com/DuyITLOR/agent-review-ci/pull/18) (b14, the miss),
+[PR #25](https://github.com/DuyITLOR/agent-review-ci/pull/25) (c01, clean). Their verdicts match the
+measurement; the reported numbers still come from `results/`.
 
 ## Demo cue sheet (slide 8)
 
@@ -122,11 +108,12 @@ measurement (17/20 bugs blocked, 0/10 clean PRs blocked); the reported numbers s
 
    ```bash
    cd agent-review-ci
-   npm run measure -- --replay --only b20,b14,c01 --runs 1
+   npm run measure -- --replay --only b12,b20,c01 --runs 1
    ```
 
    It applies each patch,
    runs the tests for real and re-scores the recorded replies. Output goes to `results/replay/`,
    so the official results are untouched; delete that folder after recording.
-3. Point at: `b20 … tests:green agent:caught`, `b14 … agent:missed`, `c01 … agent:ok`.
-4. Open `results/raw/run-1/b20.json` and show the quoted line.
+3. Point at the first three lines: `b12 … tests:green agent:caught`, `b20 … tests:green
+   agent:caught`, `c01 … agent:ok`. Do not read the table below: it covers these 3 PRs only.
+4. After recording: `rm -r results/replay`.

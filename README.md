@@ -6,7 +6,7 @@ SEMINAR F3 · CSC13114 Advanced Web Application Development · 23KTPM1 · HK1 20
 
 | Student ID | Name | GitHub | Talk part |
 | --- | --- | --- | --- |
-| 23127178 | Lê Nhựt Duy | [DuyITLOR](https://github.com/DuyITLOR) | slides 5–8, 12–15 (how it is built, scoring, both demos, recommendation) |
+| 23127178 | Lê Nhựt Duy | [DuyITLOR](https://github.com/DuyITLOR) | slides 5–8, 12–14 (how it is built, scoring, the demo, CI, recommendation) |
 | 23127334 | Nguyễn Thành Dâng | [ThanhDang-Vn](https://github.com/ThanhDang-Vn) | slides 1–4 (cover, question, why ask, setup) |
 | 23127344 | Trương Thành Đạt | [trwng-thdat](https://github.com/trwng-thdat) | slides 9–11 (headline, numbers, cost) |
 

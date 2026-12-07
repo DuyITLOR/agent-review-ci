@@ -394,7 +394,7 @@ Posts a review with a comment on each line it quotes, and fails the job when it 
 <img src="/img/pr4-review.png" class="rounded-lg shadow max-h-88 mx-auto" alt="PR #4: agent-review comments HIGH unsafe input on app/src/app.js line 34" />
 
 <!--
-[Duy · ~40s] Chuyển sang quay màn hình GitHub: danh sách 30 PR demo → PR #24 (Checks: gates xanh, agent-review đỏ; Files changed: comment dòng 34) → PR #18 (AI bỏ sót b14) → PR #25 (PR sạch, cả hai xanh).
+[Duy · ~35s] Nói theo slide: hai job gates và agent-review; ảnh là PR có SQL injection, test xanh nhưng AI comment ngay dòng 34. 30 PR demo khớp số liệu đo. API lỗi thì job tự cho qua.
 -->
 
 ---
@@ -427,40 +427,6 @@ title: Recommendation
 
 <!--
 [Duy · ~40s] Khuyến nghị: nên gắn để chặn thật khi luật đã được viết ra và diff cho thấy thay đổi. Không trông cậy khi luật nằm ngoài những gì nó đọc: viết test. Không thay test. Diff lớn: chạy warn mode trước.
--->
-
----
-section: Verdict
-title: Limits
----
-
-# 4. Limits: what would change the result
-
-<div class="grid grid-cols-2 gap-x-4">
-<TheoryItem title="Our corpus">
-
-One small app; 20 bugs we wrote ourselves. Real bugs are messier and spread over more files.
-
-</TheoryItem>
-<TheoryItem title="One call, not an agent">
-
-It reads the diff and the contract once; it does not open other files or run the tests.
-
-</TheoryItem>
-<TheoryItem title="The prompt">
-
-Written knowing our bug classes, so 7/10 is an upper bound; a generic prompt may catch less.
-
-</TheoryItem>
-<TheoryItem title="One model, one prompt">
-
-Another model or tool may trade recall for precision. We tested one: gemini-3.5-flash-lite.
-
-</TheoryItem>
-</div>
-
-<!--
-[Duy · ~20s] Giới hạn: bộ bug tự viết, app nhỏ; prompt viết khi đã biết bộ bug nên 7/10 là mức cao nhất; chỉ gọi model một lần, chưa phải agent; một model.
 -->
 
 ---
