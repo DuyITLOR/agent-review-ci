@@ -106,8 +106,13 @@ change.** On this app it turned a gate that let half the seeded bugs through int
 ## 5. Limits and what would change the result
 
 - **Our own corpus, one small app.** We wrote the 30 PRs; real bugs are messier and a reviewer
-  may do better or worse on them. The prompt lists the 7 classes the corpus draws from; a generic
-  prompt would likely catch less.
+  may do better or worse on them. The prompt's 7 classes were written knowing which rules the
+  corpus breaks, so 7/10 is an upper bound for this app: on real PRs, or with a generic prompt,
+  expect fewer catches. We did not measure a generic prompt.
+- **One LLM call, not an agent.** The reviewer reads the diff and the contract once and answers;
+  it does not open other files, run the code or the tests, or ask again. An agent that can do so
+  might catch b02, b14 and b16, at more time and tokens per PR. That is a different change and
+  would need its own baseline.
 - **The reviewer sees the diff and the contract only**, not the rest of the code: a missing check
   in a file the diff does not touch is invisible to it.
 - **One model, one prompt, temperature 0.** A larger model or a second pass could change the catch
@@ -120,7 +125,9 @@ change.** On this app it turned a gate that let half the seeded bugs through int
 **Re-run.** From a fresh clone: `npm run setup`, then `npm run measure -- --replay` re-runs the
 gate and re-scores the saved replies without a key; `npm run verify-report` checks that the table
 above is generated from `results/summary.json`. A live run needs a Gemini key in `.env`
-(`.env.example`); a new model run need not reproduce the same replies. Checked on 2026-12-06: a
+(`.env.example`); a new model run need not reproduce the same replies. Our 5 runs had no spread
+(7/10 every run), so a live run that differs by one bug (6/10 or 8/10) is within what a hosted
+model can do, not a contradiction; the reported numbers are the ones `--replay` recomputes. Checked on 2026-12-06: a
 fresh clone with no `.env` ran `npm run setup` and `npm run measure -- --replay`; every scored
 metric in every run matched `results/summary.json` (only the re-measured gate wall time differs).
 

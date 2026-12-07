@@ -5,8 +5,6 @@ produced.
 
 Team: 23127178 Lê Nhựt Duy · 23127334 Nguyễn Thành Dâng · 23127344 Trương Thành Đạt · CSC13114 · 23KTPM1
 
-*(Each member adds at least one entry of their own before hand-in: marked TODO.)*
-
 ## Tools
 
 | Tool | Used for |
@@ -36,9 +34,9 @@ Team: 23127178 Lê Nhựt Duy · 23127334 Nguyễn Thành Dâng · 23127344 Trư
 | 5 | First research question: one long sentence with three metrics and a parenthesised baseline | **Changed**: Duy found it unreadable; rewritten shorter, with the same change, metrics, units and baseline | Team review |
 | 6 | Suggested Alibaba's open-code-review as the reviewer | **Rejected** for the main study: a multi-step tool changes more than one thing, and its output would need a converter before scoring. Kept as a possible appendix | Team decision against the brief's "one change" rule |
 | 7 | Suggested a Gemini key on the main Google account | **Rejected**: every project there shows "Free tier unavailable". Used a second account whose project is on the free tier | AI Studio's API key page |
-| 8 | TODO (Lê Nhựt Duy, 23127178): an entry of your own | | |
-| 9 | TODO (Nguyễn Thành Dâng, 23127334): an entry of your own | | |
-| 10 | TODO (Trương Thành Đạt, 23127344): an entry of your own | | |
+| 8 | **Wrong fact about our own contract** (Duy, slides 5–8). Slide 3 of the first deck said the tests miss rules such as "only staff may see the review queue" and "bad input must return 4xx" | **Changed**: neither rule is in `app/docs/contract/publish.md`, and REPORT says the reviewer is judged only against that contract, so the slide contradicted the study. Replaced with three bugs that are in the corpus and checked by probes: b12 (an `unsure` review no longer counts as pending, so publish is not refused with 409), b18 and b17 | Duy asked what the slide was meant to show; searched the contract for each rule (`grep -n` on `publish.md`) and found neither; re-ran `npm run verify-corpus` for b12, b17, b18 |
+| 9 | **Script out of step with the slides** (Dâng, slides 1–4). The per-slide script in TALK.md counted slides from 0, and the text for one slide described a different slide | **Changed**: every heading now gives the page number in `slides.pdf` and the slide title ("Trên slide (trang N/15)"), and each script was re-read against its exported page | Rehearsing with `slides.pdf` open: the words did not match the page on screen |
+| 10 | **A timing that did not add up** (Đạt, slides 9–11). TALK.md's running-order table gave a total of 7:50, but the per-slide times in the same file summed to 8:10, over the brief's 8-minute limit for the recording | **Changed**: shortened the scripts and rebalanced the times; the per-slide times now sum to 7:55, the same as the table | Adding up the per-slide times by hand instead of trusting the total the assistant wrote |
 
 ## What we checked by hand, not by AI
 
